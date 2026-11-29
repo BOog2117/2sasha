@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sasha Seryagin — Portfolio</title>
+<meta name="description" content="Sasha Seryagin, Senior Creative. Bold ideas that serve the brand: M.Video, Beeline, Rostic's, HAVAL, VOLGA and more.">
+<meta property="og:title" content="Sasha Seryagin — Senior Creative">
+<meta property="og:description" content="Bold ideas that serve the brand. Cases, concepts and platform mechanics.">
+<meta name="theme-color" content="#121019">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236e4eb3'/%3E%3Ccircle cx='32' cy='27' r='13' fill='%23ffe14d'/%3E%3Crect x='25' y='40' width='14' height='10' rx='3' fill='%23fbf8ff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rubik:wght@500;700;800&family=Unbounded:wght@600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a confident creative's desktop: facts in the windows, jokes in the corners
+   IDEA: a MacBook desktop where every case is a file and the idea is a bulb dragged through milled aluminium
+   PICTURE: Sasha's own wallpaper; the bulb is a switch that flickers on load and blazes when clicked
+   COLOUR and TYPE: graphite-lilac metal, deck purple #6e4eb3, result yellow #ffe14d; Inter for the system, Rubik for the work; own icons in the macOS squircle-and-glass idiom
+   LAYOUT: menu bar, icons scattered by hand over the wallpaper, dock; draggable windows; phones get a home screen */
+:root{--acc:#6e4eb3;--yel:#ffe14d;--lil:#e6dcfa;--ui:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--disp:'Rubik','Inter',system-ui,sans-serif;
+ --woff:url(assets/wall-off-s.jpg);--won:url(assets/wall-on-s.jpg);--whot:url(assets/wall-bright-s.jpg);
+ color-scheme:dark;--win:rgba(31,27,41,.9);--tb:rgba(43,38,56,.94);--ink:#f4f0ff;--mute:#b4abc8;--line:rgba(255,255,255,.11);--card:rgba(255,255,255,.055);--side:rgba(255,255,255,.035);--accT:#c2adf5;--wsolid:#221d2d}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--win:rgba(250,248,253,.95);--tb:rgba(236,232,244,.96);--ink:#19151e;--mute:#5e5670;--line:rgba(25,21,30,.12);--card:#fff;--side:rgba(25,21,30,.035);--accT:#6e4eb3;--wsolid:#f6f4fa}}
+:root[data-theme=light]{color-scheme:light;--win:rgba(250,248,253,.95);--tb:rgba(236,232,244,.96);--ink:#19151e;--mute:#5e5670;--line:rgba(25,21,30,.12);--card:#fff;--side:rgba(25,21,30,.035);--accT:#6e4eb3;--wsolid:#f6f4fa}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{font:14px/1.5 var(--ui);color:#fff;background:#0d0b12;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--yel);outline-offset:2px}
+.wp{position:fixed;inset:0;background:center/cover no-repeat;background-position:var(--px,50%) 50%}
+.wp.off{background-image:var(--woff)}.wp.on{background-image:var(--won);opacity:0;transition:opacity .45s}.wp.hot{background-image:var(--whot);opacity:0}
+body.lit .wp.on{opacity:1}body.peek:not(.lit) .wp.on{opacity:.35}.wp.hot.f{opacity:1}
+#lamp{position:fixed;z-index:6;border-radius:50%}
+#hint{position:fixed;z-index:7;padding:7px 12px;border-radius:10px;background:rgba(24,20,34,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:13px;font-weight:600;white-space:nowrap;opacity:0;transform:translateX(-6px);transition:opacity .4s,transform .4s;pointer-events:none;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25)}
+#hint.on{opacity:1;transform:none}
+#hint::before{content:'';position:absolute;left:-5px;top:50%;margin-top:-5px;border:5px solid transparent;border-left:0;border-right-color:rgba(24,20,34,.78)}
+#bar{position:fixed;top:0;left:0;right:0;height:32px;display:flex;align-items:center;gap:2px;padding:0 8px;background:rgba(16,13,24,.42);backdrop-filter:blur(24px) saturate(1.6);-webkit-backdrop-filter:blur(24px) saturate(1.6);z-index:1000;font-size:13.5px}
+.mb{height:26px;padding:0 10px;border-radius:6px;white-space:nowrap}
+.mb:hover,.mb.on{background:rgba(255,255,255,.17)}
+.mb.logo{display:grid;place-items:center;padding:0 9px}.mb.logo svg{width:15px;height:17px}
+.appn{font-weight:700;padding:0 10px 0 6px;white-space:nowrap}
+.sp{flex:1}
+.lang{display:flex;padding:2px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.32);flex:none}
+.lang button{height:22px;min-width:34px;padding:0 9px;border-radius:999px;font-weight:600;font-size:12px;color:rgba(255,255,255,.88)}
+.lang button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#1a1622}
+#clock{padding:0 10px 0 12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:700px){.appn{padding-right:4px}.mb{padding:0 7px}}
+#menu{position:fixed;top:30px;min-width:250px;padding:5px;border-radius:10px;background:rgba(34,29,46,.88);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);box-shadow:0 14px 40px rgba(0,0,0,.45),inset 0 0 0 .5px rgba(255,255,255,.2);z-index:1001;display:none}
+#menu.on{display:block}
+#menu button,#menu a{display:flex;justify-content:space-between;gap:24px;width:100%;min-height:32px;align-items:center;padding:5px 12px;border-radius:6px;text-decoration:none;text-align:left;font-size:13.5px}
+#menu button:hover,#menu a:hover,#menu button:focus-visible,#menu a:focus-visible{background:var(--acc);outline:0}
+#menu hr{border:0;border-top:1px solid rgba(255,255,255,.14);margin:5px 8px}
+#menu small{opacity:.6;font-size:12px}
+#desk{position:fixed;inset:32px 0 0 0;z-index:3}
+.ico{position:absolute;width:106px;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 3px;border-radius:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.th{width:72px;height:64px;display:grid;place-items:center;border-radius:6px}
+.th img{width:62px;height:62px;object-fit:cover;border:2px solid #fff;border-radius:3px;box-shadow:0 4px 12px rgba(0,0,0,.55);transition:transform .2s}
+.ico:hover .th img{transform:rotate(-3deg) scale(1.05)}
+.th img.lg{width:60px;height:60px;border:0;border-radius:14px;box-shadow:0 4px 12px rgba(0,0,0,.5),0 0 0 .5px rgba(255,255,255,.25)}
+.lb{font-size:12px;line-height:1.25;text-align:center;padding:2px 6px;border-radius:5px;text-shadow:0 1px 3px rgba(0,0,0,.95);max-width:104px}
+.lb small{display:block;opacity:.8;font-size:11px}
+.ico.sel .th{background:rgba(255,255,255,.16)}.ico.sel .lb{background:var(--acc);text-shadow:none}
+.fsvg{width:68px;height:58px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));transition:transform .2s}
+.ico:hover .fsvg{transform:scale(1.04)}
+.ff{transform-box:fill-box;transform-origin:50% 100%;transition:transform .24s cubic-bezier(.3,1.6,.5,1)}
+.ico.opening .ff{transform:scaleY(.78) skewX(-5deg)}
+.genie{position:fixed;inset:0;z-index:100000;pointer-events:none}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:10px;background:var(--acc);color:#fff;font-weight:600;font-size:13.5px;text-decoration:none;white-space:nowrap}
+.btn.g{background:rgba(255,255,255,.15)}
+.btn:hover{filter:brightness(1.12)}
+#dock{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:24px;background:rgba(236,232,250,.2);backdrop-filter:blur(18px) saturate(1.5) brightness(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.5) brightness(1.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1.5px 0 rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.3);z-index:900}
+.dk{position:relative;display:block;width:56px;height:56px;flex:none}
+.dk.bnc svg,.dk.bnc img{animation:bnc .75s cubic-bezier(.3,.6,.4,1)}
+@keyframes bnc{0%,100%{transform:none}25%{transform:translateY(-20px)}50%{transform:none}68%{transform:translateY(-9px)}84%{transform:none}}
+.dk svg,.dk img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));-webkit-user-drag:none}
+.dk:active svg,.dk:active img{filter:drop-shadow(0 2px 3px rgba(0,0,0,.3)) brightness(.8)}
+.tip{position:absolute;bottom:calc(100% + 19px);left:50%;transform:translateX(-50%);padding:5px 11px;border-radius:8px;background:rgba(44,40,52,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font-size:13px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .1s;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18),0 4px 12px rgba(0,0,0,.25)}
+.tip::after{content:'';position:absolute;left:50%;top:100%;margin-left:-7px;border:7px solid transparent;border-bottom:0;border-top-color:rgba(44,40,52,.9)}
+.dk:hover .tip,.dk:focus-visible .tip{opacity:1}
+.dk.run::after{content:'';position:absolute;left:50%;bottom:-7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:rgba(24,20,32,.72)}
+.sep{width:1px;height:48px;margin:0 2px;background:rgba(255,255,255,.34);flex:none}
+.win{position:fixed;display:flex;flex-direction:column;border-radius:12px;background:var(--win);color:var(--ink);backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4);box-shadow:0 0 0 .5px rgba(0,0,0,.55),inset 0 0 0 .5px rgba(255,255,255,.14),0 26px 70px rgba(0,0,0,.55);overflow:hidden;animation:pop .24s cubic-bezier(.2,.9,.3,1.15)}
+.win.max{left:8px!important;top:40px!important;width:calc(100vw - 16px)!important;height:calc(100vh - 128px)!important}
+.win.min{display:none}
+@keyframes pop{from{opacity:0;transform:scale(.94) translateY(10px)}}
+.tb{flex:none;height:40px;display:flex;align-items:center;gap:10px;padding:0 14px;background:var(--tb);border-bottom:1px solid var(--line);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.tb:active{cursor:grabbing}
+.tl{display:flex;gap:8px;flex:none}
+.tl button{position:relative;width:13px;height:13px;border-radius:50%;background:#ff5f57;font-size:10px;line-height:13px;font-weight:700;color:rgba(0,0,0,.55)}
+.tl button::before{content:'';position:absolute;inset:-6px -4px}
+.tl .y{background:#febc2e}.tl .g{background:#28c840}
+.tl:hover .r::after{content:'×'}.tl:hover .y::after{content:'−'}.tl:hover .g::after{content:'+'}
+.win:not(.top) .tl button{background:rgba(140,135,155,.45)}
+.wt{flex:1;text-align:center;font-weight:600;font-size:13px;color:var(--mute);padding-right:64px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mx{display:none}
+.wb{flex:1;overflow:auto;container-type:inline-size;overscroll-behavior:contain}
+.cs{padding:24px 28px 32px;display:grid;gap:22px}
+.chd{display:grid;gap:22px}
+@container (min-width:740px){.chd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}}
+.media img,.media video{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#000}
+.media>img{width:auto;max-width:100%;height:auto;margin:0 auto;background:none}
+.kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;height:30px;padding:0 11px;border-radius:8px;background:var(--acc);color:#fff;font:800 14px var(--disp)}
+.chip img{height:17px;width:auto;max-width:110px;object-fit:contain}
+.ctx{color:var(--mute);font-size:13.5px;margin:10px 0 0}
+.t{font:800 clamp(28px,4.6cqi,42px)/1.05 var(--disp);letter-spacing:-.015em;margin:12px 0 16px;text-wrap:balance}
+.tsr{display:grid;gap:14px;margin:0}
+.tsr dt{font-weight:700;font-size:13px;color:var(--accT)}
+.tsr dd{margin:3px 0 0;font-size:16px;line-height:1.52}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 24px;padding:22px 24px;border-radius:14px;background:var(--acc);color:#fff}
+.res b{position:relative;display:block;width:max-content;max-width:100%;font:800 clamp(34px,6cqi,54px)/1 var(--disp);color:var(--yel);letter-spacing:-.02em}
+.res b.w{font-size:clamp(26px,4.4cqi,38px)}
+.res .ov::after{content:'';position:absolute;inset:-26% -16%;background:var(--oval) center/100% 100% no-repeat;pointer-events:none}
+.res .ov.w::after{inset:-30% -12%;background-image:var(--oval2)}
+.res span{display:block;margin-top:10px;font-size:14.5px;color:#f1eaff;max-width:46ch}
+.res.onimg{position:relative;display:block;padding:0;aspect-ratio:1200/628;background:#bcd6f2 center/cover no-repeat;overflow:hidden}
+.res.onimg .rp{position:absolute;right:3%;bottom:7%;width:min(57%,480px);display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding:18px 20px;border-radius:14px;background:var(--acc);box-shadow:0 12px 30px rgba(40,20,90,.35)}
+.res.onimg b{font-size:clamp(28px,4.4cqi,46px)}.res.onimg span{font-size:13.5px}
+@container (max-width:620px){.res.onimg{aspect-ratio:auto;padding:52.3% 0 10px;background-size:100% auto;background-position:top;background-color:transparent}.res.onimg .rp{position:relative;right:auto;bottom:auto;width:auto;margin:-26px 10px 0;grid-template-columns:1fr}}
+.role{font-size:16px;margin:0;max-width:70ch}.role b{color:var(--accT)}
+.cred{font-size:13.5px;color:var(--mute);margin:6px 0 0}
+.links{display:flex;gap:8px;flex-wrap:wrap}
+.lnk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:600;font-size:14px}
+.lnk:hover{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.gal img,.gal video{display:block;width:100%;border-radius:10px;background:#000}
+.gal figure{margin:0}.gal figcaption{font-size:12.5px;color:var(--mute);margin-top:6px}
+.press{display:grid;gap:8px;padding:18px 20px;border-radius:12px;background:#f4f1ea;color:#16131a;text-decoration:none}
+.press small{font-weight:800;letter-spacing:.02em;font-size:13px}
+.press q{font:700 18px/1.3 Georgia,'Times New Roman',serif;quotes:none}
+.press span{font-size:13.5px;font-weight:600;color:#6e4eb3}
+.fd{padding:24px 28px 32px}
+.fd h2{font:800 clamp(28px,4.6cqi,40px)/1.05 var(--disp);margin:0 0 8px;letter-spacing:-.015em;text-wrap:balance}
+.lede{color:var(--accT);margin:2px 0 22px;font:700 clamp(19px,2.9cqi,25px)/1.25 var(--disp);max-width:46ch;text-wrap:balance}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.cards.big{grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{display:flex;flex-direction:column;background:var(--card);border-radius:14px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.card .m{aspect-ratio:16/10;background:#000;overflow:hidden}.card .m img,.card .m video{display:block;width:100%;height:100%;object-fit:cover}.card .m.c img,.card .m.c video{object-fit:contain}.card .m.c:has(>img){background:#efeaf8}
+.cards.big .m{aspect-ratio:auto}.cards.big .m img{height:auto}
+.playl{position:relative;display:block;text-decoration:none}.playl span{position:absolute;left:14px;bottom:14px;display:inline-flex;align-items:center;min-height:40px;padding:8px 14px;border-radius:999px;background:rgba(20,16,30,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:700;font-size:14px}.playl span::before{content:'';width:0;height:0;margin-right:9px;border:7px solid transparent;border-left:11px solid var(--yel);border-right:0}
+.card .c{padding:14px 16px 18px;display:grid;gap:6px;align-content:start}
+.br{font-size:12.5px;color:var(--mute)}
+.card h3{font:700 19px/1.2 var(--disp);margin:0}
+.card p{margin:0;font-size:14.5px}
+.k{justify-self:start;margin-top:6px;padding:5px 11px;border-radius:999px;background:var(--acc);color:var(--yel);font-weight:700;font-size:13.5px}
+.note{margin:18px 0 0;font-size:13.5px;color:var(--mute);max-width:70ch}
+.nt{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100%}
+.nt nav{background:var(--side);border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;gap:3px}
+.nt nav button{text-align:left;padding:8px 12px;border-radius:8px;font-weight:600;font-size:13.5px;min-height:44px}
+.nt nav button small{display:block;font-weight:400;opacity:.7;font-size:12px}
+.nt nav button[aria-selected=true]{background:var(--yel);color:#19151e}
+.nt article{padding:26px 32px 40px}
+@container (max-width:620px){.nt{grid-template-columns:1fr}.nt nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.nt nav button{flex:none}.nt nav button small{display:none}.nt article{padding:22px 20px 36px}}
+.nt h2{font:800 clamp(28px,5cqi,38px)/1.05 var(--disp);margin:0 0 12px;letter-spacing:-.015em}
+.nt h3{font:700 18px/1.25 var(--disp);margin:24px 0 10px}
+.nt p{font-size:16px;margin:0 0 12px;max-width:66ch}
+.bigp{font:700 22px/1.25 var(--disp);color:var(--accT)}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;padding:0;list-style:none}
+.facts li{padding:6px 12px;border-radius:999px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:13.5px}
+.col{display:block;width:100%;border-radius:12px;margin:12px 0 4px}
+.cap{font-size:12.5px;color:var(--mute);margin:0 0 6px}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:8px}
+.logos span{display:grid;place-items:center;height:62px;padding:10px;border-radius:10px;background:var(--acc);color:#fff;font:800 15px var(--disp)}
+.logos img{max-width:100%;max-height:30px;object-fit:contain}
+.cv{display:grid;gap:16px;margin:0}
+.cv div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:4px 16px}
+.cv dt{font-weight:700;color:var(--accT);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cv dd{margin:0}.cv dd b{display:block;font-size:15.5px}.cv dd span{font-size:14.5px;color:var(--mute)}
+@container (max-width:520px){.cv div{grid-template-columns:1fr}}
+.lead{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.lead li{padding:14px 16px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:15px}
+.lead li b{color:var(--accT)}
+.grow{display:grid;gap:10px;padding:22px 24px 24px;border-radius:14px;background:var(--acc);color:#fff;margin-top:12px}
+.grow b{font:800 clamp(38px,7cqi,56px)/1 var(--disp);color:var(--yel);letter-spacing:-.01em}
+.grow p{margin:0;font-size:17px;line-height:1.4;color:#f6f1ff;max-width:44ch;text-wrap:balance}
+.steps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px;margin-top:8px}
+.steps span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-size:13.5px;line-height:1.2;color:#fff}
+.steps i{font-style:normal;color:var(--yel);font-weight:700}
+.ml{display:flex;flex-direction:column;min-height:100%}
+.ml .f{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line);font-size:14.5px;flex-wrap:wrap}
+.ml .f>span:first-child{color:var(--mute);width:64px}
+.ml textarea{flex:1;min-height:170px;border:0;resize:none;padding:16px 18px;background:transparent;color:var(--ink);font:16px/1.5 var(--ui)}
+.ml textarea:focus{outline:0}
+.act{display:flex;gap:8px;padding:12px 18px;border-top:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.mini{min-height:32px;padding:4px 12px;border-radius:8px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-size:13px;font-weight:600}
+.al{padding:22px 24px;text-align:center;display:grid;gap:12px;justify-items:center}
+.al .stage{display:grid;place-items:center;width:100%;height:150px;overflow:hidden;border-radius:12px;background:var(--side)}
+.al .logo{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;background:var(--acc);color:#fff;font:800 12px var(--disp);transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.al p{margin:0;font-size:15px;max-width:34ch}
+.al .warn{width:46px;height:46px}
+.bt{display:flex;gap:8px;width:100%}.bt button{flex:1;min-height:40px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.bt .pri{background:var(--acc);color:#fff;box-shadow:none}
+.tr{list-style:none;margin:0;padding:8px}
+.tr li{display:flex;align-items:center;gap:12px;padding:9px 12px;border-radius:8px;font-size:14px}
+.tr li:nth-child(odd){background:var(--side)}
+.tr li i{flex:none;width:22px;height:26px;border-radius:3px;background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line)}
+.tr li span{flex:1;overflow-wrap:anywhere}.tr li small{color:var(--mute);white-space:nowrap}
+.fg{display:grid;grid-template-columns:repeat(auto-fill,minmax(116px,1fr));gap:12px 8px;padding:20px}
+.fg .ico{position:static;width:auto;color:var(--ink)}.fg .lb{text-shadow:none}
+/* Telegram post replica */
+.tgw{padding:0}
+.tgb{max-width:520px;margin:0 auto;border-radius:16px;overflow:hidden;background:#fff;color:#000;font:15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 2px 10px rgba(0,0,0,.14)}
+.tgn{padding:9px 14px 7px;color:#b84c7a;font-weight:600;font-size:15.5px}
+.tgc{position:relative;background:#e9e6e2}.tgc+.tgc{margin-top:4px}
+.tgtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.tgtrack::-webkit-scrollbar{display:none}
+.tgtrack img{flex:0 0 100%;width:100%;max-height:none;border-radius:0;background:none;aspect-ratio:1280/548;object-fit:cover;scroll-snap-align:center;display:block;user-select:none;-webkit-user-select:none}
+.tgtrack:focus-visible{outline:2px solid #3390ec;outline-offset:-2px}
+.tga{position:absolute;top:50%;width:34px;height:34px;margin-top:-17px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.94);color:#707579;box-shadow:0 1px 4px rgba(0,0,0,.2);transition:transform .12s,background .12s}
+.tga svg{width:20px;height:20px}.tga.l{left:10px}.tga.r{right:10px}.tga.r svg{transform:scaleX(-1)}
+.tga:hover{background:#fff;transform:scale(1.07)}.tga:active{transform:scale(.94)}
+.tga::before{content:'';position:absolute;inset:-5px}
+.tgd{position:absolute;left:0;right:0;bottom:9px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.tgd i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 2px rgba(0,0,0,.25);transition:background .2s}.tgd i.on{background:#fff}
+.tgt{margin:0;padding:9px 14px 4px;font-size:15px;line-height:1.4}
+.tgrs{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px 2px}
+.tgre{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px 0 7px;border-radius:15px;background:#faede7;color:#c2622e;font-weight:600;font-size:14px;transition:background .15s,transform .12s}
+.tgre span{font-size:17px;line-height:1}
+.tgre:hover{background:#f5e0d6}.tgre:active{transform:scale(.93)}
+.tgre.on{background:#d77f4e;color:#fff}.tgre.on:hover{background:#cf7443}
+.tgre.on span{animation:rpop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes rpop{40%{transform:scale(1.45)}}
+.tgm{display:flex;justify-content:flex-end;align-items:center;gap:4px;padding:4px 12px 8px;color:#a3a8ad;font-size:13px}
+.tgm svg{width:17px;height:17px}.tgm span{margin-left:10px}
+.tgcm{display:flex;align-items:center;gap:10px;padding:9px 12px;border-top:1px solid #eceff1;color:#c2622e;font-weight:600;font-size:15px;text-decoration:none}
+.tgcm svg{width:20px;height:20px;margin-left:auto}
+.tgcm .av{display:flex}.tgcm .av i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;margin-right:-9px;background:#f1f1f1}
+.tgcm .av i:nth-child(2){background:#7fc4ef}.tgcm .av i:nth-child(3){background:#9a8c7f;margin-right:4px}
+.tgcm:hover{background:#fbf6f3}
+/* post parts */
+.tgg{position:relative;background:#e9e1d6}.tgg video{display:block;width:100%;aspect-ratio:848/464;object-fit:cover;max-height:none;border-radius:0;background:none}
+.gifb{position:absolute;left:8px;top:8px;padding:1px 8px;border-radius:10px;background:rgba(0,0,0,.35);color:#fff;font-size:13px;font-weight:500}
+.tgg+.tgcap,.tgcap+.tgg{margin-top:0}
+.tgcap{padding:14px 12px;text-align:center;font-weight:700;font-size:15px;background:#fff}
+.ecl{display:inline-block;width:8px;height:21px;margin:0 5px;border-radius:5px;vertical-align:-5px;transform:rotate(28deg);background:linear-gradient(90deg,#f4a4b4 0 62%,#c9955c 62%);box-shadow:inset 0 0 0 1px rgba(150,90,50,.35)}
+.ecl.v{background:linear-gradient(90deg,#b49be8 0 62%,#c9955c 62%)}
+.tgre .ecl{width:7px;height:18px;margin:0 4px;vertical-align:-3px;background:linear-gradient(90deg,#b9d77a 0 62%,#c9955c 62%)}
+.tgg.mq{height:auto;aspect-ratio:4.84;overflow:hidden;display:flex;align-items:center;background:#15181c radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.3px) 0 0/7px 7px}
+.mqt{display:flex;white-space:nowrap;animation:mq 9s linear infinite;font:600 clamp(26px,9cqi,46px)/1 'Unbounded','Rubik',sans-serif;color:#67f3ef;text-shadow:0 0 12px rgba(103,243,239,.35)}
+.mqt{width:max-content}.mqt span{flex:none;display:inline-flex;align-items:center;gap:.4em;padding-right:.9em}.mqcar{flex:none}
+.mqcar{width:2.4em;height:.9em;color:#67f3ef}
+@keyframes mq{to{transform:translateX(-50%)}}
+.tgl{color:#c2622e;font-weight:600}
+.tgbt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;padding:10px 12px 4px}
+.tgk{position:relative;display:grid;place-items:center;height:36px;border-radius:12px;background:#f1f1f4;font-size:19px;transition:background .12s,transform .12s}
+.tgk:hover{background:#e7e7ec}.tgk:active,.tgk.hit{transform:scale(.95)}
+.tgk .cp{position:absolute;right:9px;top:7px;width:12px;height:12px;color:#1f1f1f}
+.tgk.hit{animation:hit .5s}@keyframes hit{30%{background:#d77f4e33}}
+.bubi{width:24px;height:24px;flex:none}.chev{width:20px;height:20px;margin-left:auto;flex:none}
+.tgth{margin-top:10px}
+.tgcmt{display:flex;align-items:flex-end;gap:8px;margin:0 0 10px;animation:pop .25s ease-out}
+.tgcmt .ava{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(#a98bf0,#6e4eb3);color:#fff;font-weight:700;font-size:14px}
+.tgcmt .bub{position:relative;max-width:85%;padding:7px 12px 8px;border-radius:16px 16px 16px 4px;background:#fff;color:#000;box-shadow:0 0 0 1px rgba(0,0,0,.07),0 1px 4px rgba(0,0,0,.1);font:15px/1.35 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif}
+.tgcmt b{display:block;color:#6e4eb3;font-size:14px}.tgcmt p{margin:2px 0 0;overflow-wrap:anywhere}.tgcmt time{float:right;margin:4px 0 0 12px;color:#a3a8ad;font-size:12px}
+.tgf{display:flex;gap:8px;align-items:center;padding:6px 6px 6px 14px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08),0 2px 8px rgba(0,0,0,.1)}
+.tgi{flex:1;min-width:0;height:34px;border:0;background:none;color:#000;font:16px -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Inter,sans-serif;outline:0}
+.tgi::placeholder{color:#9aa0a6}
+.tgf button{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#3390ec;color:#fff}
+.tgf button svg{width:18px;height:18px;margin-left:2px}
+.tgf:focus-within{box-shadow:0 0 0 2px #3390ec}
+.tgnote{margin:6px 4px 0;font-size:12.5px;color:var(--mute)}
+.tgv{padding:4px 12px 6px}
+.vb{display:inline-flex;align-items:center;gap:10px;padding:8px 10px 8px 9px;border-radius:14px 14px 4px 14px;background:#fde5e5;max-width:100%}
+.vplay{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#e53935;color:#fff;transition:transform .12s}
+.vplay svg{width:22px;height:22px}.vplay:active{transform:scale(.93)}
+.vmid{display:grid;gap:4px}
+.vwave{display:flex;align-items:flex-end;gap:2px;height:14px}
+.vwave i{width:2px;border-radius:1px;background:#eaa3a3}.vwave i.pl{background:#d63434}
+.vb.play .vwave i.pl:last-of-type{animation:vbar .5s ease-in-out infinite alternate}
+@keyframes vbar{to{transform:scaleY(.5)}}
+.vinfo{display:flex;align-items:center;gap:5px;color:#c56060;font-size:12px;font-variant-numeric:tabular-nums}
+.vdot{width:5px;height:5px;border-radius:50%;background:#d63434}
+.vtr{align-self:flex-start;padding:1px 6px;border-radius:6px;background:#f7caca;color:#d34040;font-size:12px;font-weight:600}
+.vtm{align-self:flex-end;display:inline-flex;align-items:center;gap:3px;margin-left:6px;color:#c96a6a;font-size:12px}.vtm svg{width:15px;height:11px}
+.tgq{position:relative;margin:8px 12px 4px;padding:7px 30px 8px 11px;border-left:3px solid #d5793f;border-radius:6px;background:#fbefe8;font-size:15px;line-height:1.38}
+.tgq.fit{display:inline-block;margin-right:auto}
+.tgq .qi{position:absolute;right:8px;top:7px;width:13px;height:12px;color:#d5793f;transform:rotate(180deg)}
+.qlogo{width:21px;height:21px;border-radius:4px;vertical-align:-4px;margin-right:5px}
+.tgal{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.tgal>img,.tgbl>img{display:block;width:100%;aspect-ratio:1;object-fit:cover;max-height:none;border-radius:0;background:#2a3541}
+.tgbl{position:relative;container-type:inline-size}
+.mbx{position:absolute;top:58.2%;height:23.6%;width:37.6%;padding:0 4%;border:0;border-radius:14% / 30%;background:transparent;resize:none;overflow:hidden;color:#e0242b;font:800 4.4cqi/1.15 'Inter',system-ui,sans-serif;text-align:center;padding-top:6.4cqi}
+.mbx.l{left:3.9%}.mbx.r{left:58.4%}
+.mbx::placeholder{color:rgba(224,36,43,.45)}
+.mbx:focus{outline:2px solid #6ab3f3;outline-offset:1px}
+.tgw.dark .tgb{background:#212d3b;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.06),0 2px 10px rgba(0,0,0,.3)}
+.tgw.dark .tgu{color:#6ab3f3;text-decoration-thickness:1px}
+.tgw.dark .tgre{background:#3f6f9c;color:#fff}.tgw.dark .tgre:hover{background:#4a7cab}.tgw.dark .tgre.on{background:#6ab3f3}
+.tgw.dark .tgm{color:#7f91a4}.tgw.dark .tgcm{border-top-color:rgba(255,255,255,.07);color:#6ab3f3}.tgw.dark .tgcm:hover{background:#26344430}
+.tgw.dark .tgcm .av i{border-color:#212d3b}
+.remo{width:15px;height:17px;object-fit:contain;vertical-align:-3px}
+.gal video{aspect-ratio:9/16;height:min(66vh,600px);width:auto;max-width:100%;margin:0 auto;object-fit:cover}
+.gal:has(.tgw){grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));align-items:start}
+.mechs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:28px 22px;align-items:start}
+.mcap{display:grid;gap:5px;margin-bottom:12px}.mcap h3{font:700 19px/1.2 var(--disp);margin:0}.mcap p{margin:0;font-size:14.5px}
+.mech .tgb{max-width:none}
+#lp{position:fixed;inset:0;z-index:1500;display:flex;justify-content:center;background:rgba(16,12,26,0);backdrop-filter:blur(0px) saturate(1);-webkit-backdrop-filter:blur(0px) saturate(1);transition:background .38s ease,backdrop-filter .38s ease,-webkit-backdrop-filter .38s ease}
+#lp[hidden]{display:none}
+#lp.on{background:rgba(16,12,26,.46);backdrop-filter:blur(38px) saturate(1.35);-webkit-backdrop-filter:blur(38px) saturate(1.35)}
+body.lpo #dock{z-index:1600}
+.lpin{width:min(1060px,100%);padding:38px 24px 130px;display:flex;flex-direction:column;align-items:center;opacity:0;transform:scale(1.14);transition:opacity .3s ease-out,transform .42s cubic-bezier(.16,.84,.24,1)}
+#lp.on .lpin{opacity:1;transform:none}
+#lp.launch .lpin{opacity:0;transform:scale(1.07);transition-duration:.22s,.26s}
+.lps{display:flex;align-items:center;gap:7px;width:min(250px,72vw);height:30px;padding:0 10px;border-radius:8px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.32);color:rgba(255,255,255,.6)}
+.lps svg{width:14px;height:14px;flex:none}
+.lps input{flex:1;min-width:0;height:100%;background:none;border:0;color:#fff;font:15px var(--ui);outline:0}
+.lps input::placeholder{color:rgba(255,255,255,.55)}
+.lps:focus-within{box-shadow:inset 0 0 0 .5px rgba(255,255,255,.32),0 0 0 3px rgba(194,173,245,.45)}
+.lpg{flex:1;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:center;gap:38px 12px;margin-top:36px}
+.lpa{display:flex;flex-direction:column;align-items:center;gap:10px;font-size:14px;font-weight:500;line-height:1.25;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.lpa small{display:block;font-size:12px;font-weight:400;opacity:.72}
+.lpi{position:relative;display:block;width:100px;height:100px;border-radius:23%;overflow:hidden;box-shadow:0 8px 18px rgba(0,0,0,.35);transition:transform .15s,filter .15s}
+.lpi img{display:block;width:100%;height:100%;object-fit:cover}
+.lpi::after{content:'';position:absolute;inset:0;border-radius:inherit;background:linear-gradient(rgba(255,255,255,.16),rgba(255,255,255,0) 45%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22),inset 0 1px 0 rgba(255,255,255,.45)}
+.lpi.fl{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:7px;padding:14px;background:rgba(255,255,255,.2)}
+.lpi.fl img{border-radius:8px}
+.lpa:hover .lpi{transform:scale(1.04)}.lpa:active .lpi{filter:brightness(.72);transform:scale(.97)}
+.lpe{grid-column:1/-1;text-align:center;color:rgba(255,255,255,.7);font-size:16px}
+.lpdots{display:flex;gap:10px;margin-top:22px}.lpdots i{width:7px;height:7px;border-radius:50%;background:#fff}
+#toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,12px);z-index:2000;padding:10px 18px;border-radius:12px;background:rgba(24,20,34,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.25);font-weight:600;opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;max-width:min(92vw,460px);text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+#home{display:none}
+@media (max-width:599px),(max-height:480px) and (pointer:coarse){
+ #bar,#desk,#dock,#widget,#hint{display:none!important}
+ #lamp{z-index:2}
+ .lpin{padding:calc(env(safe-area-inset-top) + 18px) 14px 40px}
+ .lpg{grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:26px 8px;margin-top:26px}
+ .lpi{width:74px;height:74px}.lpi.fl{gap:5px;padding:10px}.lpi.fl img{border-radius:5px}
+ .lpdots{display:none}
+ #home{display:block;position:fixed;inset:0;z-index:3;pointer-events:none}
+ .sbar{position:absolute;top:0;left:0;right:0;z-index:2;display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:calc(env(safe-area-inset-top) + 6px) 12px 6px 16px;font-weight:700;font-size:14px;text-shadow:0 1px 3px rgba(0,0,0,.85)}
+ .car{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #mclock{font-variant-numeric:tabular-nums}
+ .sbar .lang{justify-self:end;pointer-events:auto}
+ .sbar .lang button{height:36px;min-width:46px;font-size:13px}
+ #mgrid{position:absolute;inset:0}
+ .app{position:absolute;width:78px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11.5px;line-height:1.2;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:auto}
+ .ai{width:62px;height:62px;border-radius:15px;overflow:hidden;box-shadow:0 4px 12px rgba(0,0,0,.4);background:#2a2338;display:grid;place-items:center}
+ .ai img{width:100%;height:100%;object-fit:cover}.ai svg{width:100%;height:100%}
+ .ai.fl{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:5px;padding:9px;place-items:stretch;background:rgba(255,255,255,.2);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+ .ai.fl img{width:100%;height:100%;object-fit:cover;border-radius:5px}
+ .ai.tr{background:none;box-shadow:none;border-radius:0;overflow:visible}.ai.tr img{object-fit:contain;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35))}
+ .mdock{pointer-events:auto}
+ .mdock{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;padding:10px;border-radius:32px;background:rgba(236,232,250,.2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1.5px 0 rgba(255,255,255,.4)!important;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.22)}
+ .mdock .dk{width:60px;height:60px}.mdock .dk:hover{transform:none}.mdock .tip{display:none}
+ .win{left:0!important;top:0!important;width:100vw!important;height:100%!important;border-radius:0;animation:sheet .28s cubic-bezier(.2,.9,.3,1)}
+ .tb{height:calc(52px + env(safe-area-inset-top));padding:env(safe-area-inset-top) 8px 0;cursor:default}
+ .tl{display:none}.wt{padding:0;font-size:15px;color:var(--ink)}
+ .mx{display:block;min-width:64px;min-height:44px;padding:0 10px;font-weight:600;color:var(--accT)}
+ .tb::before{content:'';min-width:64px}
+ .mx{text-align:right}
+ .cs,.fd{padding:18px 16px 32px}
+ #toast{bottom:calc(110px + env(safe-area-inset-bottom))}
+}
+@keyframes sheet{from{transform:translateY(40px);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<path id="sq" d="M62.00 32.00 L61.96 42.84 L61.85 46.28 L61.67 48.76 L61.40 50.75 L61.06 52.43 L60.65 53.87 L60.15 55.14 L59.56 56.26 L58.89 57.24 L58.12 58.12 L57.24 58.89 L56.26 59.56 L55.14 60.15 L53.87 60.65 L52.43 61.06 L50.75 61.40 L48.76 61.67 L46.28 61.85 L42.84 61.96 L32.00 62.00 L21.16 61.96 L17.72 61.85 L15.24 61.67 L13.25 61.40 L11.57 61.06 L10.13 60.65 L8.86 60.15 L7.74 59.56 L6.76 58.89 L5.88 58.12 L5.11 57.24 L4.44 56.26 L3.85 55.14 L3.35 53.87 L2.94 52.43 L2.60 50.75 L2.33 48.76 L2.15 46.28 L2.04 42.84 L2.00 32.00 L2.04 21.16 L2.15 17.72 L2.33 15.24 L2.60 13.25 L2.94 11.57 L3.35 10.13 L3.85 8.86 L4.44 7.74 L5.11 6.76 L5.88 5.88 L6.76 5.11 L7.74 4.44 L8.86 3.85 L10.13 3.35 L11.57 2.94 L13.25 2.60 L15.24 2.33 L17.72 2.15 L21.16 2.04 L32.00 2.00 L42.84 2.04 L46.28 2.15 L48.76 2.33 L50.75 2.60 L52.43 2.94 L53.87 3.35 L55.14 3.85 L56.26 4.44 L57.24 5.11 L58.12 5.88 L58.89 6.76 L59.56 7.74 L60.15 8.86 L60.65 10.13 L61.06 11.57 L61.40 13.25 L61.67 15.24 L61.85 17.72 L61.96 21.16Z"/>
+<linearGradient id="gFb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8f75dc"/><stop offset="1" stop-color="#6d52bd"/></linearGradient>
+<linearGradient id="gFf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d4c3ff"/><stop offset="1" stop-color="#a387ec"/></linearGradient>
+<linearGradient id="gGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="gWh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e9ef"/></linearGradient>
+<linearGradient id="gWk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3efff"/><stop offset="1" stop-color="#d9cdfb"/></linearGradient>
+<linearGradient id="gRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".08"/></linearGradient>
+<linearGradient id="gNo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffec85"/><stop offset="1" stop-color="#ffcb12"/></linearGradient>
+<linearGradient id="gTg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#63c6fb"/><stop offset="1" stop-color="#2f93ea"/></linearGradient>
+<linearGradient id="gMl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9677f2"/><stop offset="1" stop-color="#6444c8"/></linearGradient>
+<linearGradient id="gFk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f3850"/><stop offset="1" stop-color="#25202f"/></linearGradient>
+<linearGradient id="gTr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".62"/><stop offset="1" stop-color="#e8e6f2" stop-opacity=".34"/></linearGradient>
+<filter id="fs" x="-25%" y="-25%" width="150%" height="160%"><feDropShadow dx="0" dy="1.4" stdDeviation="1.3" flood-color="#1b1030" flood-opacity=".26"/></filter>
+<linearGradient id="gNote" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffec7a"/><stop offset="1" stop-color="#ffd23c"/></linearGradient>
+<linearGradient id="gEnv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ebe6f8"/></linearGradient>
+<linearGradient id="gFlap" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#faf8ff"/><stop offset="1" stop-color="#ddd5f6"/></linearGradient>
+<linearGradient id="gPl1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c7ef4"/><stop offset="1" stop-color="#6e4eb3"/></linearGradient>
+<linearGradient id="gPl2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d3eab"/><stop offset="1" stop-color="#43297f"/></linearGradient>
+<linearGradient id="gWarn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe774"/><stop offset="1" stop-color="#f4c21a"/></linearGradient>
+<linearGradient id="gPaper" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d3e8"/></linearGradient>
+</defs></svg>
+<div id="wall" aria-hidden="true"><i class="wp off"></i><i class="wp on"></i><i class="wp hot"></i></div>
+<button id="lamp" type="button"></button>
+<div id="hint" aria-hidden="true"></div>
+<header id="bar">
+ <button class="mb logo" data-menu="sys" aria-label="Sasha"><svg viewBox="0 0 30 34" aria-hidden="true"><path d="M15 1C7.3 1 2 6.6 2 13.4c0 4.6 2.4 7.6 4.6 9.9 1.5 1.6 2.4 3 2.4 4.7h12c0-1.7.9-3.1 2.4-4.7 2.2-2.3 4.6-5.3 4.6-9.9C28 6.6 22.7 1 15 1z" fill="#fff"/><rect x="9.5" y="29.5" width="11" height="4" rx="2" fill="#fff"/></svg></button>
+ <span class="appn">Sasha Seryagin</span>
+ <button class="mb" data-menu="work" id="m-work">Work</button>
+ <button class="mb" data-menu="about" id="m-about">About</button>
+ <button class="mb" data-menu="contact" id="m-contact">Contact</button>
+ <span class="sp"></span>
+ <div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button></div>
+ <span id="clock"></span>
+</header>
+<div id="menu" role="menu"></div>
+<main id="desk" aria-label="Desktop"></main>
+<div id="wins"></div>
+<nav id="dock" aria-label="Dock"></nav>
+<div id="home">
+ <div class="sbar"><span class="car" id="car">Sasha Seryagin</span><span id="mclock"></span><div class="lang" role="group" aria-label="Language"><button data-l="en" aria-pressed="true">EN</button><button data-l="ru" aria-pressed="false">RU</button></div></div>
+ <div class="grid" id="mgrid"></div>
+ <nav class="mdock" id="mdock" aria-label="Dock"></nav>
+</div>
+<div id="lp" hidden role="dialog" aria-label="All work"><div class="lpin"><label class="lps"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input id="lpq" type="search" autocomplete="off" aria-label="Search"></label><div class="lpg" id="lpg"></div><div class="lpdots" aria-hidden="true"><i></i></div></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+{
+/* asset map: deck ids → urls in this artifact (filled after copying) */
+const AM={"ecl1":"m/ecl-1.jpg","skidwf":"m/skid-wf.jpg","skidsky":"m/skid-sky.jpg","07683636dbac9ba4abf82828af273d2d":"m/07683636.jpg","0e6fca98437683db7770f47ff9d0470f":"m/0e6fca98.png","111d6b760c994dd0fee6613622bd954b":"m/111d6b76.jpg","165f3bf38b4def46064eb6542fd36a31":"m/165f3bf3.png","18613108c5efce53702d3f3aa7c805ef":"m/18613108.mp4","2d3511bf0cd26e3f2e76a9cdc67b60a2":"m/2d3511bf.jpg","2e53e0228a2eea14d620b8b9998954c2":"m/2e53e022.webp","3386bcca4c31a3a1f47a8582d87e53f2":"m/3386bcca.jpg","348b48ba456c251f3c9e1373d4f9b3bc":"m/348b48ba.jpg","3987b94613e7ff1e38f38b1f58b1460f":"m/3987b946.jpg","3c1b1bf5a77435ed3e62675a53b89a09":"m/3c1b1bf5.jpg","43960ab4b87c3822c69ae3eec285bcfd":"m/43960ab4.png","464d7c47726cfe22e8081acbb9582387":"m/464d7c47.jpg","5148d9ef298331937e60220109691d96":"m/5148d9ef.png","52206ff21f8eb60eed884f50095e2d54":"m/52206ff2.jpg","548a0930d3109bf454f7750dbba99e16":"m/548a0930.jpg","623bd7f375e133e1ba63df8706156a7a":"m/623bd7f3.jpg","63a39aedf592ed04eab7028414446b8f":"m/63a39aed.png","6b7f9f166c4f296b33927dc41b123757":"m/6b7f9f16.mp4","6dcf853ab005107441fad7300c2aa229":"m/6dcf853a.jpg","74ea745dd0410c810548368e5c5134ec":"m/74ea745d.png","7b90ee04aa26db80607710b8a9ef3f17":"m/7b90ee04.jpg","7bbf1dc6488c3411645fd294f2393af5":"m/7bbf1dc6.jpg","7c34f023379b19e4f1ec5c401e006baa":"m/7c34f023.png","7ed2b900070d6c24583b5318b526eb5c":"m/7ed2b900.png","878af6f9b697227b67d2c9ba946497de":"m/878af6f9.jpg","97e806da0e8a6393073068a1fde50c2e":"m/97e806da.jpg","989af3ae62fa034d726e7efc4d06deba":"m/989af3ae.png","a1bc9e20d81291c3f31bf84d3be51955":"m/a1bc9e20.png","a9e9ce823a32fe310400ea3604dcf5a3":"m/a9e9ce82.png","aecc805244e24e67ed5d379a33023043":"m/aecc8052.jpg","aeeffc86d85f3db6f8e1f907351c4f4f":"m/aeeffc86.png","b4ee3635d9af4c15450f7e6cc9b11596":"m/b4ee3635.png","b9118f409b5de0ad57303bcd783041dd":"m/b9118f40.png","c41af2b8539a32d858f3dfe34fd33c26":"m/c41af2b8.png","c57e53db8678ce8d88044fe6e3094041":"m/c57e53db.jpg","c696c45cfb80008b4c84f6ade49818a9":"m/c696c45c.png","c873ea582bad5e425125ee2057eb5536":"m/c873ea58.png","cc086109a26299bc8c83e05e2d639654":"m/cc086109.mp4","cde7ad56423638e6e98365ba880ba383":"m/cde7ad56.png","d44c0b39dda3eaeba819684c444d6ba7":"m/d44c0b39.jpg","e2b275926df974bc28a228674e22108e":"m/e2b27592.jpg","e48eee3376f0f3d5fec750d4e3815b3e":"m/e48eee33.jpg","e6e24172d37b79ec4eea24d429c7d254":"m/e6e24172.jpg","e8f3c707e2ec8aee2a3d6a823a241f23":"m/e8f3c707.jpg","e9dcb43b09752dd7f4790d598ca3f358":"m/e9dcb43b.jpg","ea832d29435bc187eae1504e18a1394e":"m/ea832d29.png","ec0df64a6a9bb50ce6cdc3c154409f33":"m/ec0df64a.jpg","fbb2b735503a0be52de894f4d3a1b87d":"m/fbb2b735.mp4","fce01093df82048e4545409b2b0ad9e8":"m/fce01093.jpg"};
+const U=id=>AM[id]||('/_blob/'+id);
+const LG={skid:'m/lg-mvideo.png',bizzy:'m/lg-beeline.png',volga:'m/lg-volga.png',rostics:'m/lg-rostics.png',haval:'m/lg-haval.png'};
+const OVAL='a9e9ce823a32fe310400ea3604dcf5a3',OVAL2='43960ab4b87c3822c69ae3eec285bcfd';
+const IG='aecc805244e24e67ed5d379a33023043';
+
+const CASES=[
+{id:'skid',logo:'aeeffc86d85f3db6f8e1f907351c4f4f',thumb:'aecc805244e24e67ed5d379a33023043',
+ media:{img:'skidwf'},resImg:'skidsky',
+ press:{url:'https://meduza.io/feature/2026/06/02/m-video-vypustila-ii-reklamu-v-kotoroy-prigozhin-katapultiruetsya-s-samoleta-no-ne-tot-prigozhin-o-kotorom-mozhno-bylo-podumat',
+  en:['Meduza','M.Video released an AI ad in which Prigozhin ejects from a plane — but not the Prigozhin you might think','Read on Meduza (in Russian) ↗'],
+  ru:['Медуза','«М.Видео» выпустила ИИ-рекламу, в которой Пригожин катапультируется с самолёта','Читать ↗']},
+ en:{lb:['M.Video','Skidkolet'],brand:'M.Video',name:'Skidkolet',t:'M.Video became an airline',
+  ctx:'M.Video is one of Russia’s largest electronics retailers. Skidkolet is a pun: “discount” + “aeroplane”.',
+  task:'Turn the White Friday sale, fronted by singer Valeriya and her husband, producer Iosif Prigozhin, into a news story.',
+  sol:'M.Video became an airline: Valeriya is the flight attendant, Prigozhin is the pilot, the stores are airports. The bet on the newsworthy meaning of the surname paid off: for most readers it means Yevgeny Prigozhin, the Wagner chief killed in a 2023 plane crash.',
+  res:[['18.3M','impressions, ×6.4 the reach KPI'],['36','Telegram channels picked it up in 80 minutes']],
+  role:'Idea, concept and every touchpoint: AI film, outdoor, radio, in-store.',cred:'Agency: Family. Production: Pixel.'},
+ ru:{lb:['М.Видео','Скидколёт'],brand:'М.Видео',name:'Скидколёт',t:'М.Видео стало авиакомпанией',
+  task:'Распродажа White Friday с Валерией и Пригожиным, которая станет инфоповодом.',
+  sol:'М.Видео стало авиакомпанией: Валерия — стюардесса, Пригожин — пилот, магазины — аэропорты. Ставка на новостной смысл фамилии сработала.',
+  res:[['18,3 млн','контактов, ×6,4 к KPI по охвату'],['36','каналов в Telegram за 80 минут']],
+  role:'Идея, концепция и все носители: AI-ролик, наружка, радио, магазины.',cred:'Агентство Family, продакшн Pixel.'}},
+{id:'bizzy',logo:'c873ea582bad5e425125ee2057eb5536',thumb:'c57e53db8678ce8d88044fe6e3094041',
+ media:{img:'c57e53db8678ce8d88044fe6e3094041'},
+ links:{en:[['Case published on RUWARD Award 2026 ↗','https://ruward.ru/award/2026/412061/']],ru:[['Кейс на RUWARD ↗','https://ruward.ru/award/2026/412061/']]},
+ en:{lb:['Beeline','Bizzy media'],brand:'Beeline',name:'Bizzy',t:'Bizzy: Beeline’s Telegram media, built from zero',
+  ctx:'Beeline is one of Russia’s largest mobile operators.',
+  task:'Launch a Beeline media on Telegram from scratch — one that people read even if they are not Beeline customers.',
+  sol:'Bizzy writes about culture, trends and memes, and the product fits in natively. Stickers, custom emoji, collabs, contests and reactive content.',
+  res:[['3M+','views in 5 months, and #1 by citations among competing channels']],
+  role:'Creative lead on the account: tone of voice, positioning, content pillars and content from day one.'},
+ ru:{lb:['Билайн','Медиа Биззи'],brand:'Билайн',name:'Биззи',t:'Биззи: Telegram-медиа Билайна с нуля',
+  task:'Запустить с нуля Telegram-медиа Билайна, которое читают не только абоненты.',
+  sol:'Биззи пишет о культуре, трендах и мемах, а продукт встраивается нативно. Стикеры, эмодзи, коллабы, конкурсы и ситуативы.',
+  res:[['3 млн+','просмотров за 5 месяцев и №1 по цитируемости среди конкурентов']],
+  role:'Лид креатива: ToV, позиционирование, рубрики и контент с первого дня.'}},
+{id:'volga',logo:null,thumb:'e8f3c707e2ec8aee2a3d6a823a241f23',
+ media:{img:'e8f3c707e2ec8aee2a3d6a823a241f23',url:'https://t.me/volgafilms/7317',play:{en:'Play the clip on Telegram',ru:'Смотреть клип в Telegram'}},
+ gal:[{video:'6b7f9f166c4f296b33927dc41b123757',poster:'3386bcca4c31a3a1f47a8582d87e53f2',en:'Analog horror: a survival guide to Silent Hill',ru:'Аналоговый хоррор: инструкция по выживанию в Сайлент Хилле'},
+      {post:'volga',en:'UGC meme contest for “Eternity”. Try it: fill in the blank template.',ru:'UGC-конкурс мемов к «Вечности». Попробуйте заполнить пустой шаблон.'}],
+ links:{en:[['The clip on Telegram ↗','https://t.me/volgafilms/7317'],['Survival guide ↗','https://t.me/volgafilms/7364']],ru:[['Клип в Telegram ↗','https://t.me/volgafilms/7317'],['Инструкция по выживанию ↗','https://t.me/volgafilms/7364']]},
+ en:{lb:['VOLGA','Two films'],brand:'VOLGA',name:'Two films',t:'Two films, two worlds',
+  ctx:'VOLGA is a film distributor.',
+  task:'Content for two very different films: “Eternity” and “Return to Silent Hill”.',
+  sol:'Two films, two worlds. For “Eternity” — character breakdowns with a psychologist. For “Silent Hill” — analog horror: a survival guide and a clip-trailer styled after the cult movie promos of Russian channel TNT.',
+  res:[['×10–20','reactions vs the channel average; 2,316 on the clip']],
+  role:'Strategy, campaign phases, concept and content pillars.'},
+ ru:{lb:['VOLGA','Два фильма'],brand:'VOLGA',name:'Два фильма',t:'Два фильма — два мира',
+  task:'Контент для двух очень разных фильмов: «Вечности» и «Сайлент Хилла».',
+  sol:'Два фильма — два мира. Для «Вечности» — разборы героев с психологом, для «Сайлент Хилла» — аналоговый хоррор: инструкция по выживанию и клип-трейлер в стиле «Кино на ТНТ».',
+  res:[['×10–20','реакций к среднему, 2 316 — на клипе']],
+  role:'Стратегия, этапы кампании, концепция и рубрикатор.'}},
+{id:'rostics',logo:'74ea745dd0410c810548368e5c5134ec',thumb:'3c1b1bf5a77435ed3e62675a53b89a09',
+ media:{img:'3c1b1bf5a77435ed3e62675a53b89a09'},
+ gal:[{img:'878af6f9b697227b67d2c9ba946497de'},{img:'e48eee3376f0f3d5fec750d4e3815b3e'},{img:'464d7c47726cfe22e8081acbb9582387'}],
+ links:{en:[['The pitch ideas on air ↗','https://t.me/ROSTICSru/2261']],ru:[['Тендерные идеи в эфире ↗','https://t.me/ROSTICSru/2261']]},
+ en:{lb:['Rostic’s','SMM relaunch'],brand:'Rostic’s',name:'SMM relaunch',t:'An obsessive love for chicken',
+  ctx:'Rostic’s is Russia’s former KFC restaurants, rebranded in 2023.',
+  task:'The brand’s social media was losing to competitors. It needed a bold relaunch of everything.',
+  sol:'A crazy, obsessive love for chicken. The brand speaks in the first person: “I love” is a feeling, “we love” is a statement.',
+  res:[['Pitch won','The pitch ideas were among the first to go on air'],],
+  role:'All the pitch content, tone of voice, and a hand in the big idea.'},
+ ru:{lb:['Rostic’s','Перезапуск SMM'],brand:'Rostic’s',name:'Перезапуск SMM',t:'Безумная любовь к курочке',
+  task:'Соцсети проигрывают конкурентам, нужен смелый перезапуск всего SMM.',
+  sol:'Безумная, навязчивая любовь к курочке. Бренд говорит от первого лица: «я люблю» — это чувство, «мы любим» — заявление.',
+  res:[['Тендер выигран','Тендерные идеи вышли в эфир одними из первых']],
+  role:'Весь контент тендера, ToV, участие в биг идее.'}},
+{id:'haval',logo:'ea832d29435bc187eae1504e18a1394e',thumb:'52206ff21f8eb60eed884f50095e2d54',
+ media:{tg:1},
+ links:{en:[['The interactive post ↗','https://t.me/HavalRussiaOfficial/1990']],ru:[['Интерактив ↗','https://t.me/HavalRussiaOfficial/1990']]},
+ en:{lb:['HAVAL','Specs → feelings'],brand:'HAVAL',name:'Pitch and re-pitch',t:'From specs to the feeling of owning one',
+  ctx:'HAVAL is Great Wall Motors’ SUV brand, built in Russia’s Tula region.',
+  task:'Make HAVAL stand out when every Chinese car looks like equally good value.',
+  sol:'Don’t change the brand — bring it to life: from specs to the emotions of ownership. “Driver” content pillars and a test drive around Tula.',
+  res:[['Client kept','Pitch won. When a re-pitch loomed, I was brought in as trend strategist — the client stayed and signed for the remaining 9 months']],
+  role:'Content pillars for the pitch, then led a creator: trends, special formats, interactive posts. Try the post: flip the car on top and the road below.'},
+ ru:{lb:['HAVAL','ТТХ → эмоции'],brand:'HAVAL',name:'Тендер и перетендер',t:'От характеристик — к эмоциям владения',
+  task:'Выделить HAVAL, когда все китайские авто кажутся одинаково выгодными.',
+  sol:'Не менять бренд, а оживить: от характеристик — к эмоциям владения. Рубрики-«драйверы» и тест-драйв по Туле.',
+  res:[['Клиента сохранили','Тендер выигран. При угрозе перетендера меня подключили трендвотчером — клиент остался и подписал договор на оставшиеся 9 месяцев']],
+  role:'Рубрикатор тендера, затем вёл креатора: тренды и спецформаты, интерактив. Полистайте пост: машина сверху, дорога снизу.'}}
+];
+
+const FOLDERS=[
+{id:'concepts',thumb:'07683636dbac9ba4abf82828af273d2d',big:true,
+ en:{lb:['Pitch concepts','2 platforms'],t:'Big ideas from pitches',lede:'Whole platforms: insight, idea, manifesto and mechanics.'},
+ ru:{lb:['Концепции','из тендеров'],t:'Большие идеи из тендеров',lede:'Платформы целиком: инсайт, идея, манифест и механики.'},
+ items:[{img:'07683636dbac9ba4abf82828af273d2d',
+   en:['Lyubimchik · pet stores and vet clinics','“The Favourites Club”','Every pet has a number-one fan: its owner. Rule one of the club: adore your favourites. The manifesto calms first-time owners: “Sometimes we worry and doubt — and that’s okay.”'],
+   ru:['Любимчик · зоотовары и ветеринария','«Клуб любимчиков»','У каждого питомца есть главный фанат — хозяин. Первое правило клуба: обожать своих любимчиков. Манифест снимает тревогу новичков: «Иногда мы тревожимся и сомневаемся — и это нормально»']},
+  {img:'3987b94613e7ff1e38f38b1f58b1460f',
+   en:['Belgee Club · an owners’ club for a Belarusian car brand','“Be among your own”','Insight: “I’m a reliable person.” Belgee is a car for reliable people and a circle of trust: the car, the service and a community of your own. Offline: toy-jeep races.'],
+   ru:['Belgee Club · клуб владельцев','«Будь среди своих»','Инсайт: «Я — надёжный человек». Belgee — машина для надёжных людей и круг доверия: автомобиль, сервис и сообщество своих. Вживую — «НеБольшие гонки» игрушечных джипов']}]},
+{id:'ideas',thumb:'348b48ba456c251f3c9e1373d4f9b3bc',
+ en:{lb:['Approved ideas','6 ideas'],t:'Ideas clients approved',lede:'All six were approved but never launched: clients cut budgets or moved deadlines.'},
+ ru:{lb:['Идеи','утвердили клиенты'],t:'Идеи, которые утвердили клиенты',lede:'Все шесть приняты, но не запущены: клиенты урезали бюджеты или сдвинули сроки.'},
+ items:[{img:'348b48ba456c251f3c9e1373d4f9b3bc',en:['Azbuka Vkusa, premium supermarkets · HR, 30th anniversary','“AutoDayOff”','The brand gives 30 employees a day off cruising Moscow in convertibles — so the city sees who makes Azbuka.'],ru:['Азбука вкуса, HR · 30 лет','«АвтоВыходной»','Бренд дарит 30 сотрудникам выходной в кабриолетах по Москве — город видит, кто делает Азбуку']},
+  {img:'fce01093df82048e4545409b2b0ad9e8',en:['Azbuka Vkusa · HR, 30th anniversary','“Masters of Azbuka”','An AI series about 30 master-heroes in the style of Russian epic bogatyrs. The baker vs the gluten wolves.'],ru:['Азбука вкуса, HR · 30 лет','«Азбука мастеров»','ИИ-сериал о 30 богатырях-мастерах. Пекарь против глютоволков']},
+  {img:'e9dcb43b09752dd7f4790d598ca3f358',en:['Azbuka Vkusa · HR','“What’s up with my colleague?”','A game for any team: a bot gives everyone a secret task for the day, and at the end everyone guesses who had which.'],ru:['Азбука вкуса, HR','«Что с коллегой?»','Игра для любой команды: бот даёт каждому тайное задание на день, а в конце все угадывают, у кого какое']},
+  {img:'e2b275926df974bc28a228674e22108e',en:['MTS True Tech · the tech brand of Russia’s largest telco','“Svoya Igra” in Telegram','Russia’s cult quiz show, think Jeopardy!, played right inside a Telegram channel.'],ru:['МТС True Tech','«Своя игра»','Знаменитый «Свояк», но прямо в Telegram-канале']},
+  {img:'97e806da0e8a6393073068a1fde50c2e',en:['Avito × MAX · Russia’s largest classifieds, in a messenger','Five finder bots','For unusual holidays. The Dungeon of Finds drops an artifact: an armchair, +10 to cosiness.'],ru:['Авито × MAX','Пять ботов-находок','К необычным праздникам. Из «Подземелья находок» выпадает артефакт: кресло, +10 к уюту']},
+  {img:'d44c0b39dda3eaeba819684c444d6ba7',en:['DDX Fitness · gym chain','DDX Yoga stickers','A sticker pack for real chats and real situations, not for show. “No words, just mats!” — a yoga-mat pun on Russian swearing.'],ru:['DDX Fitness','Стикеры DDX Yoga','Стикерпак для общения и реальных ситуаций, а не для галочки']}]},
+{id:'mechanics',thumb:'2d3511bf0cd26e3f2e76a9cdc67b60a2',
+ en:{lb:['Creative mechanics','before competitors'],t:'Creative mechanics',lede:'I find new platform mechanics, turn them into ideas for clients right away, and teach them to the team.',note:'Telegram is a core brand channel in Russia. The thinking carries over to WhatsApp Channels and Instagram broadcast channels.'},
+ ru:{lb:['Креативные механики','раньше конкурентов'],t:'Креативные механики',lede:'Нахожу новые механики платформ, сразу превращаю их в идеи для клиентов и учу им команду.'},
+ items:[{post:'eclair',img:'ecl1',en:['Azbuka Vkusa · HR channel','A custom reaction under the post','For Éclair Day we added an éclair reaction, and it became the most popular one under the post. Try it: tap the éclair.','Reactions ×2 the median'],ru:['Азбука вкуса · HR-канал','Своя реакция под пост','Ко Дню эклера добавили реакцию-эклер — она стала самой популярной под постом. Попробуйте: нажмите на эклер.','Реакций ×2 к медиане']},
+  {post:'drivers',img:'623bd7f375e133e1ba63df8706156a7a',en:['HAVAL','Emoji buttons: “What kind of driver am I?”','Tap an emoji and it copies a phrase for your comment. The posts next to it got 5 and 13 comments. Try it: tap an emoji and send the phrase below.','146 comments'],ru:['HAVAL','Эмодзи-кнопки «Какой я водитель?»','Тап по эмодзи копирует фразу для комментария. У соседних постов — 5 и 13 комментариев. Попробуйте: нажмите на эмодзи и отправьте фразу в комментарий ниже.','146 комментариев']},
+  {post:'rostics',img:'6dcf853ab005107441fad7300c2aa229',en:['Rostic’s','An hour-long voice message, “transcribed”','Even a product post can be made impossible to scroll past.','29.2K views'],ru:['Rostic’s','Часовое голосовое с «расшифровкой»','Даже продуктовый пост можно сделать так, чтобы его не пролистали.','29,2 тыс. просмотров']}]},
+{id:'more',thumb:'ec0df64a6a9bb50ce6cdc3c154409f33',
+ en:{lb:['More work','Lentach, t2, Avito'],t:'More work',lede:'Memes, HR content, special projects and video.',note:'Also: TMK — <a href="https://vk.com/wall-26319834_17076" target="_blank" rel="noopener">GTA-style art ↗</a> for a steel pipe manufacturer.'},
+ ru:{lb:['Ещё работы','Лентач, t2, Авито'],t:'Ещё работы',lede:'Мемы, HR-контент, спецпроекты и видео.',note:'А также ТМК — <a href="https://vk.com/wall-26319834_17076" target="_blank" rel="noopener">арты в стиле GTA ↗</a> для трубной металлургии, glo — реклама, когда закон запрещает рекламу, и ВТБ Финкод.'},
+ items:[{img:'ec0df64a6a9bb50ce6cdc3c154409f33',en:['Lentach · satirical news media','Content strategy, copy, memes','While I worked there, the channel grew from 202K to 320K. One month after the strategy update: reactions +51%, comments +61%, shares +67%.'],ru:['Лентач','Контентная стратегия, копирайт, мемы','За время моей работы канал вырос с 202 до 320 тыс. Месяц после обновления стратегии: реакции +51%, комментарии +61%, репосты +67%']},
+  {img:'7b90ee04aa26db80607710b8a9ef3f17',en:['Azbuka Vkusa · HR channel','Bold posts for employees','Reactions up to ×4 the median. Like this Halloween horror story set in a dark store: a newbie bunny alone among the shelves, with the punchline “We’re hiring pickers.”'],ru:['Азбука вкуса','HR-канал','Смелые посты с реакциями до ×4 к медиане. Например, хэллоуинская страшилка про даркстор: зайчик-новичок в тёмном магазине, а в финале — «Ищем сборщиков в команду».']},
+  {img:'548a0930d3109bf454f7750dbba99e16',fit:1,en:['Avito · Russia’s largest classifieds site','Special projects, contests, web games','Posts, giveaways, stickers and merch for the Jobs, Services and Beauty & Health verticals and the main channel.'],ru:['Авито','Спецпроекты, конкурсы, веб-игры','Посты, розыгрыши, стикеры и мерч для вертикалей Работа, Услуги, Красота и здоровье и главного канала.']},
+  {video:'cc086109a26299bc8c83e05e2d639654',img:'e6e24172d37b79ec4eea24d429c7d254',fit:1,url:'https://vk.com/clip-18098621_456254504',en:['t2 · mobile operator','The “Gigaback” clip','6.7 million views.','Watch on VK ↗'],ru:['t2','Клип «Гигабэк»','6,7 млн просмотров.','Смотреть в VK ↗']}]}
+];
+
+const LOGOS=[['aeeffc86d85f3db6f8e1f907351c4f4f','М.Видео'],['63a39aedf592ed04eab7028414446b8f','Эльдорадо'],['c873ea582bad5e425125ee2057eb5536','Билайн'],['74ea745dd0410c810548368e5c5134ec','Rostic’s'],['ea832d29435bc187eae1504e18a1394e','HAVAL'],['c41af2b8539a32d858f3dfe34fd33c26','TANK'],[null,'WEY'],['a1bc9e20d81291c3f31bf84d3be51955','Авито'],['7ed2b900070d6c24583b5318b526eb5c','t2'],['c696c45cfb80008b4c84f6ade49818a9','ВТБ','ru'],['7c34f023379b19e4f1ec5c401e006baa','ОТП Банк'],['0e6fca98437683db7770f47ff9d0470f','Спортмастер'],['cde7ad56423638e6e98365ba880ba383','GAC'],['165f3bf38b4def46064eb6542fd36a31','Hongqi'],['b4ee3635d9af4c15450f7e6cc9b11596','Азбука вкуса'],['b9118f409b5de0ad57303bcd783041dd','Лентач'],['989af3ae62fa034d726e7efc4d06deba','glo','ru'],['5148d9ef298331937e60220109691d96','ТМК'],[null,'VOLGA']];
+const COLLAGE='2e53e0228a2eea14d620b8b9998954c2';
+
+const T={
+en:{search:'Search',nothing:'Nothing found',work:'Work',about:'About',contact:'Contact',allwork:'All work',aboutme:'About me',cv:'CV',lead:'How I lead the team',notes:'Notes',mail:'Mail',tg:'Telegram',fb:'Client feedback',trash:'Trash',close:'Close',
+ task:'Task',sol:'Solution',role:'My role.',copy:'Copy',copied:'Email copied',mailapp:'Open in mail app',to:'To',subj:'Subject',
+ subjText:'Let’s make something people want to share',ph:'Hi Sasha! We have a brief…',newmsg:'New message',
+ name:'Sasha Seryagin',ro:'Senior Creative · Almaty',tag:'Bold ideas that serve the brand.',
+ intro:'Since 2020 I’ve been coming up with big ideas for major brands — and turning new platform mechanics into ideas before competitors do.',
+ see:'See the work',write:'Write to me',hint:'Click the bulb',lampOn:'Turn the idea on',lampOff:'Turn the idea off',aboutthis:'About this Sasha',
+ days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+ fbq:'Client: “Love it! Can you make the logo bigger?”',fbq2:'Client: “Perfect. Now make it pop.”',fbq3:'Client: “Let’s go back to the first version.”',bigger:'Make it bigger',pop:'Make it pop',defend:'Defend the idea',defended:'Idea defended. The logo stays the size it was.',
+ empty:'Empty Trash',emptied:'Can’t. Ideas don’t get deleted — they wait for the right brief.',items:'items',
+ junk:[['Nah, too complicated.docx','24 KB'],['Nah, too expensive.xlsx','18 KB'],['Nah, no time.key','36 MB'],['Nah, they won’t get it.pptx','12 MB']]},
+ru:{search:'Поиск',nothing:'Ничего не нашлось',work:'Работы',about:'Обо мне',contact:'Контакты',allwork:'Все работы',aboutme:'Обо мне',cv:'Резюме',lead:'Как я веду команду',notes:'Заметки',mail:'Почта',tg:'Telegram',fb:'Фидбек клиента',trash:'Корзина',close:'Закрыть',
+ task:'Задача',sol:'Решение',role:'Моя роль.',copy:'Копировать',copied:'Адрес скопирован',mailapp:'Открыть в почте',to:'Кому',subj:'Тема',
+ subjText:'Давайте придумаем то, чем захотят делиться',ph:'Саша, привет! У нас есть бриф…',newmsg:'Новое сообщение',
+ name:'Саша Серягин',ro:'Senior Creative · Алматы',tag:'Смелые идеи в целях бренда.',
+ intro:'С 2020 года придумываю большие идеи для крупных брендов. Моя фишка — превращаю новые механики платформ в идеи раньше конкурентов.',
+ see:'Смотреть работы',write:'Написать мне',hint:'Нажми на лампочку',lampOn:'Включить идею',lampOff:'Выключить идею',aboutthis:'Об этом Саше',
+ days:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],mons:['янв.','февр.','мар.','апр.','мая','июн.','июл.','авг.','сент.','окт.','нояб.','дек.'],
+ fbq:'Клиент: «Супер! А можно логотип побольше?»',fbq2:'Клиент: «Идеально. Теперь пусть он „выстрелит“».',fbq3:'Клиент: «Давайте вернёмся к первой версии».',bigger:'Сделать больше',pop:'Пусть выстрелит',defend:'Отстоять идею',defended:'Идея отстояна. Логотип остаётся прежнего размера.',
+ empty:'Очистить корзину',emptied:'Не получится. Идеи не удаляются — они ждут подходящего брифа.',items:'объектов',
+ junk:[['Не, слишком сложно.docx','24 КБ'],['Не, слишком дорого.xlsx','18 КБ'],['Не, не успеем.key','36 МБ'],['Не, не поймут.pptx','12 МБ']]}};
+
+const NOTES={
+en:{
+ about:`<h2>Hi, I’m Sasha</h2>
+ <p class="bigp">Senior Creative, social-first. Bold ideas that serve the brand.</p>
+ <p>Since 2020 I’ve been coming up with big ideas for major brands. My thing: I turn new platform mechanics into ideas before competitors do — and teach them to the team.</p>
+ <ul class="facts"><li>Almaty, Kazakhstan · GMT+5</li><li>Open to remote and relocation</li><li>Russian · English B2</li></ul>
+ <img class="col" src="${U(COLLAGE)}" alt="Collage: Sasha from kindergarten graduate to today" loading="lazy"><p class="cap">From kindergarten graduate to today.</p>
+ <h3>Brands I’ve worked on</h3><div class="logos">@LOGOS@</div>`,
+ cv:`<h2>CV</h2>
+ <dl class="cv">
+ <div><dt>2025 — now</dt><dd><b>Family · Senior Creative</b><span>Big ideas and pitches, strategies, tone of voice, TV and radio scripts, slogans. Onboarding and mentoring new creators.</span></dd></div>
+ <div><dt>2024 — 2025</dt><dd><b>Aprel (TWIGA) · Creator</b><span>M.Video, Eldorado, Avito verticals: content, special projects, briefs, defending ideas, community. The team grew M.Video’s Telegram channel from 7K to 190K subscribers.</span></dd></div>
+ <div><dt>2023</dt><dd><b>NORM · Creator</b><span>Creative and copy for social media, including banks; content plans; strategy defences.</span></dd></div>
+ <div><dt>2021 — 2025</dt><dd><b>Lentach · Meme creator</b><span>Design, creative and copy in one: fast jokes on fresh news, news edited to the tone of voice. The Telegram channel grew from 202K to 320K.</span></dd></div>
+ <div><dt>2017 — 2018</dt><dd><b>Kazan Federal University · Concert director</b><span>Scripts, staging, light, sound, production.</span></dd></div>
+ </dl>
+ <h3>Also</h3><ul class="facts"><li>Kazan Federal University, religious studies</li><li>Photoshop, After Effects, Illustrator, Premiere Pro, Cinema 4D</li><li>Russian · English B2</li></ul>`,
+ lead:`<h2>How I lead the team</h2>
+ <p class="bigp">I own the creative on a project: I set tasks, steer ideas and grow juniors.</p>
+ <h3>Creative lead on accounts</h3>
+ <ul class="lead"><li><b>Bizzy, Beeline.</b> Creative lead on the account: tone of voice, content pillars; every piece of content is mine or went through my edit.</li>
+ <li><b>HAVAL.</b> On the anti-crisis team I led a creator: set tasks, steered ideas, brought in trends.</li>
+ <li><b>Azbuka Vkusa.</b> Led a creator on the HR account: tasks, ideas and new mechanics.</li></ul>
+ <h3>Briefs and teaching</h3>
+ <ul class="lead"><li>I write clear briefs for designers and copywriters.</li><li>I explain new mechanics to the team right away. Managers come by asking: “Show me how you did that.”</li></ul>
+ <h3>Growing people</h3>
+ <div class="grow"><b>2 months</b><p>from intern to staff junior creative — the fastest internship in the agency’s living memory.</p><div class="steps"><span>Onboarding</span><i>→</i><span>Tasks of growing difficulty</span><i>→</i><span>Reviews and feedback</span><i>→</i><span>Finding their strength</span><i>→</i><span>Final assessment</span></div></div>`},
+ru:{
+ about:`<h2>Привет, я Саша</h2>
+ <p class="bigp">Senior Creative. Смелые идеи в целях бренда.</p>
+ <p>С 2020 года придумываю большие идеи для крупных брендов. Моя фишка — превращаю новые механики платформ в идеи раньше конкурентов и учу им команду.</p>
+ <ul class="facts"><li>Алматы, Казахстан · GMT+5</li><li>Открыт к удалёнке и релокации</li><li>Русский · английский B2</li></ul>
+ <img class="col" src="${U(COLLAGE)}" alt="Коллаж: Саша от выпускника детского сада до сегодня" loading="lazy"><p class="cap">От выпускника детского сада до сегодня.</p>
+ <h3>Бренды, с которыми работал</h3><div class="logos">@LOGOS@</div>`,
+ cv:`<h2>Резюме</h2>
+ <dl class="cv">
+ <div><dt>2025 — н. в.</dt><dd><b>Фэмели · Senior Creative</b><span>Большие идеи и тендеры, стратегии, ToV, сценарии для ТВ и радио, слоганы. Онбординг и сопровождение новых креаторов.</span></dd></div>
+ <div><dt>2024 — 2025</dt><dd><b>Апрель (TWIGA) · Креатор</b><span>М.Видео, Эльдорадо, вертикали Авито: контент, спецпроекты, ТЗ, защита идей, комьюнити. Команда подняла Telegram-канал М.Видео с 7 до 190 тыс. подписчиков.</span></dd></div>
+ <div><dt>2023</dt><dd><b>НОРМ · Креатор</b><span>Креатив и копирайтинг для соцсетей, в том числе банков; контент-планы; защита стратегий.</span></dd></div>
+ <div><dt>2021 — 2025</dt><dd><b>Лентач · Пикчер</b><span>Дизайн, креатив и копирайтинг в одном: быстрые шутки по свежим инфоповодам, редактура новостей под ToV. Telegram вырос с 202 до 320 тыс.</span></dd></div>
+ <div><dt>2017 — 2018</dt><dd><b>КФУ · Режиссёр концертов</b><span>Сценарии, номера, сценография, свет, звук, организация.</span></dd></div>
+ </dl>
+ <h3>Ещё</h3><ul class="facts"><li>КФУ, религиоведение</li><li>Photoshop, After Effects, Illustrator, Premiere Pro, Cinema 4D</li><li>Русский · английский B2</li></ul>`,
+ lead:`<h2>Как я веду команду</h2>
+ <p class="bigp">Отвечаю за креатив проекта: ставлю задачи, направляю идеи, выращиваю новичков.</p>
+ <h3>Веду креатив на проектах</h3>
+ <ul class="lead"><li><b>Биззи, Билайн.</b> Лид креативного направления: ToV, рубрики, весь контент — мой или прошёл мою редактуру.</li>
+ <li><b>HAVAL.</b> В антикризисной команде вёл креатора: давал задачи, направлял идеи, приносил тренды.</li>
+ <li><b>Азбука вкуса.</b> Вёл креатора на HR-аккаунте: задачи, идеи и новые механики.</li></ul>
+ <h3>Ставлю задачи и учу</h3>
+ <ul class="lead"><li>Пишу чёткие ТЗ дизайнерам и копирайтерам.</li><li>Новые механики сразу объясняю команде. Менеджеры приходят с вопросом: «Покажи, как ты это делал».</li></ul>
+ <h3>Выращиваю</h3>
+ <div class="grow"><b>2 месяца</b><p>от стажёра до младшего креатора в штате — самая быстрая стажировка в обозримой истории агентства.</p><div class="steps"><span>Адаптация</span><i>→</i><span>Задачи по нарастающей</span><i>→</i><span>Разборы и обратная связь</span><i>→</i><span>Своя сильная сторона</span><i>→</i><span>Зачёт</span></div></div>`}};
+
+const EMAIL='talk@2sasha.com',TGURL='https://t.me/sashax2';
+const SQI=(g,inner)=>`<svg viewBox="0 0 64 64" aria-hidden="true"><use href="#sq" fill="url(#${g})"/>${inner}<use href="#sq" fill="url(#gGl)"/><use href="#sq" fill="none" stroke="url(#gRim)" stroke-width="1.1"/></svg>`;
+const GL={concepts:'<path stroke="none" d="M8 .8a5.6 5.6 0 0 0-3.3 10.1c.5.4.8 1 .8 1.6v.3h5v-.3c0-.6.3-1.2.8-1.6A5.6 5.6 0 0 0 8 .8zM5.6 14h4.8v.9c0 .6-.5 1.1-1.1 1.1H6.7c-.6 0-1.1-.5-1.1-1.1z"/>',
+ ideas:'<path fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" d="M2 8.8 6.1 12.6 14 3.6"/>',
+ mechanics:'<path stroke="none" d="M8 0C8.7 4.6 11.4 7.3 16 8 11.4 8.7 8.7 11.4 8 16 7.3 11.4 4.6 8.7 0 8 4.6 7.3 7.3 4.6 8 0z"/>',
+ more:'<path fill="none" stroke-width="2.6" stroke-linecap="round" d="M8 2v12M2 8h12"/>',
+ work:'<g stroke="none"><rect x="1" y="1" width="6.2" height="6.2" rx="1.6"/><rect x="8.8" y="1" width="6.2" height="6.2" rx="1.6"/><rect x="1" y="8.8" width="6.2" height="6.2" rx="1.6"/><rect x="8.8" y="8.8" width="6.2" height="6.2" rx="1.6"/></g>'};
+const folderSVG=g=>`<svg class="fsvg" viewBox="0 0 64 56" aria-hidden="true"><path d="M5 9a4 4 0 0 1 4-4h13.2a3.2 3.2 0 0 1 2.3 1l3.4 3.7H55a4 4 0 0 1 4 4V49a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4z" fill="url(#gFb)"/><g class="ff"><rect x="3" y="17" width="58" height="36" rx="4.6" fill="url(#gFf)"/><rect x="3.6" y="17.4" width="56.8" height="1.4" rx=".7" fill="#fff" opacity=".6"/><g transform="translate(24 27.8)" fill="#fff" stroke="#fff" opacity=".5">${GL[g]}</g><g transform="translate(24 27)" fill="#7a5ccc" stroke="#7a5ccc">${GL[g]}</g></g></svg>`;
+const SVG={
+work:SQI('gWk','<g filter="url(#fs)"><path d="M14 22.5a3 3 0 0 1 3-3h9.4l3 3.2H47a3 3 0 0 1 3 3V46a3 3 0 0 1-3 3H17a3 3 0 0 1-3-3z" fill="url(#gFb)"/><rect x="12.5" y="27" width="39" height="22" rx="3.4" fill="url(#gFf)"/><rect x="13" y="27.3" width="38" height="1.2" rx=".6" fill="#fff" opacity=".7"/><g transform="translate(26 32) scale(.75)" fill="#7a5ccc">'+GL.work+'</g></g>'),
+notes:SQI('gWh','<g filter="url(#fs)" transform="rotate(-6 32 33)"><path d="M17 15h30v26l-8 8H17z" fill="url(#gNote)"/><path d="M47 41h-5.5a2.5 2.5 0 0 0-2.5 2.5V49z" fill="#e6bf1c"/><path d="M22 25.5h20M22 32h20M22 38.5h12" stroke="#6e4eb3" stroke-opacity=".5" stroke-width="2.2" stroke-linecap="round"/></g><rect x="26" y="10.5" width="13" height="6.5" rx="1" fill="#b9a5f0" opacity=".85" transform="rotate(5 32 14)"/>'),
+tg:SQI('gWh','<path d="M11 48c5-1 8-4 11-7.5" fill="none" stroke="#8a70d6" stroke-opacity=".55" stroke-width="2" stroke-linecap="round" stroke-dasharray="2.5 3.2"/><g filter="url(#fs)"><path d="M14 30 51 15.5 31 36.5z" fill="url(#gPl1)"/><path d="M31 36.5 51 15.5 41.5 46.5z" fill="url(#gPl2)"/><path d="M31 36.5 29.8 46l5.9-5z" fill="#2f1c5c"/><path d="M14.6 30.1 50 16" stroke="#fff" stroke-opacity=".45" stroke-width="1" stroke-linecap="round"/></g>'),
+mail:SQI('gMl','<g filter="url(#fs)"><rect x="12.5" y="20" width="39" height="26" rx="4" fill="url(#gEnv)"/><path d="M13.5 44.5 28 33M50.5 44.5 36 33" stroke="#d3c9f2" stroke-width="1.6" stroke-linecap="round"/><path d="M13.6 21.6 32 35.6l18.4-14z" fill="url(#gFlap)" stroke="#cdc2ef" stroke-width=".8" stroke-linejoin="round"/><circle cx="32" cy="34.2" r="3.2" fill="#ffe14d" stroke="#e8c21f" stroke-width=".8"/></g>'),
+fb:SQI('gWh','<g filter="url(#fs)"><path d="M30 13.5 48 44.5H12z" fill="url(#gWarn)" stroke="url(#gWarn)" stroke-width="5" stroke-linejoin="round"/><path d="M30 24.5v9" stroke="#3a2f12" stroke-opacity=".85" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="39" r="2.4" fill="#3a2f12" fill-opacity=".85"/></g><g filter="url(#fs)"><path d="M37 40a5 5 0 0 1 5-5h9a5 5 0 0 1 5 5v5a5 5 0 0 1-5 5h-6l-4.5 3.6V50a5 5 0 0 1-3.5-4.8z" fill="url(#gMl)"/><circle cx="42.2" cy="42.5" r="1.3" fill="#fff"/><circle cx="46.5" cy="42.5" r="1.3" fill="#fff"/><circle cx="50.8" cy="42.5" r="1.3" fill="#fff"/></g>'),
+trash:'<svg viewBox="0 0 64 64" aria-hidden="true"><g filter="url(#fs)"><path d="M21 13.5c2-4.8 9-6.2 13.4-4.2 4.6-1.4 10 1.4 10.4 5.6.4 3.4-2.4 5.6-6 6.2-3.6 2.4-9.4 2.2-12.6-.2-3.6-.8-6.6-3.8-5.2-7.4z" fill="url(#gPaper)"/><path d="M26 11.5l4 3.5 3-4M36 13l2.5 4.5M28.5 18l4-1.5 3 2.8" fill="none" stroke="#b8b0cc" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M14.5 15.5h35l-2.6 40.3a4.5 4.5 0 0 1-4.5 4.2H21.6a4.5 4.5 0 0 1-4.5-4.2z" fill="url(#gTr)" stroke="rgba(255,255,255,.75)" stroke-width="1"/><path d="M19.5 20l1.9 35" stroke="#fff" stroke-opacity=".6" stroke-width="2.4" stroke-linecap="round"/><path d="M44.5 20l-1.7 35" stroke="#fff" stroke-opacity=".22" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="32" cy="15.7" rx="17.5" ry="2.7" fill="rgba(255,255,255,.35)" stroke="rgba(255,255,255,.9)" stroke-width=".8"/></svg>'};
+
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const root=document.documentElement,body=document.body;
+let L='en';try{const s=localStorage.getItem('2s-lang');if(s==='ru'||s==='en')L=s}catch(e){}
+const t=k=>T[L][k];
+const ALL=[...CASES.map(c=>({...c,kind:'case'})),...FOLDERS.map(f=>({...f,kind:'folder'}))];
+const BY=Object.fromEntries(ALL.map(x=>[x.id,x]));
+const mq=matchMedia('(max-width:599px),(max-height:480px) and (pointer:coarse)');
+let mobile=mq.matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- wallpaper and lamp ---------- */
+const IW=2880,IH=1800,LX=1436,LY=328,LR=106,KO=[840,90,1580,600];
+let lit=false,flashing=false,lastFlash=0,geo={s:1,ox:0,oy:0};
+function wallRes(){const big=Math.max(innerWidth,innerHeight)*(devicePixelRatio||1)>1700,sfx=big?'':'-s';
+ for(const [v,n] of [['--woff','off'],['--won','on'],['--whot','bright']])root.style.setProperty(v,`url(assets/wall-${n}${sfx}.jpg)`);
+ for(const n of ['on','bright']){const i=new Image();i.src=`assets/wall-${n}${sfx}.jpg`}}
+function placeLamp(){const vw=innerWidth,vh=innerHeight,s=Math.max(vw/IW,vh/IH),w=IW*s,h=IH*s;
+ let px=.5;if(mobile&&w>vw){px=Math.min(1,Math.max(0,(1210*s-vw/2)/(w-vw)))}
+ root.style.setProperty('--px',(px*100).toFixed(2)+'%');
+ geo={s,ox:(vw-w)*px,oy:(vh-h)/2};
+ const r=LR*s+10,l=$('#lamp');Object.assign(l.style,{left:(LX*s+geo.ox-r)+'px',top:(LY*s+geo.oy-r)+'px',width:2*r+'px',height:2*r+'px'});
+ const h2=$('#hint');h2.style.left=(LX*s+geo.ox+r+10)+'px';h2.style.top=(LY*s+geo.oy-16)+'px'}
+function setLit(v){lit=v;body.classList.toggle('lit',v);$('#lamp').setAttribute('aria-label',v?t('lampOff'):t('lampOn'));$('#lamp').setAttribute('aria-pressed',v)}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function flash(n=3){const now=Date.now();if(flashing||now-lastFlash<900)return;flashing=true;lastFlash=now;
+ const hot=$('.wp.hot');if(RM.matches)n=1;let i=0;
+ const step=()=>{hot.classList.toggle('f',i%2===0);i++;if(i<n*2)setTimeout(step,i%2?85:110);else{hot.classList.remove('f');flashing=false}};step()}
+$('#lamp').addEventListener('click',()=>{setLit(!lit);hideHint();if(lit){lastFlash=0;flash(1)}});
+$('#lamp').addEventListener('mouseenter',()=>body.classList.add('peek'));
+$('#lamp').addEventListener('mouseleave',()=>body.classList.remove('peek'));
+let hintT;function hideHint(){clearTimeout(hintT);$('#hint').classList.remove('on')}
+
+/* ---------- menu bar ---------- */
+function clock(){const d=new Date(Date.now()+5*3600e3),hh=String(d.getUTCHours()).padStart(2,'0'),mm=String(d.getUTCMinutes()).padStart(2,'0');
+ $('#clock').textContent=innerWidth<820?`${hh}:${mm}`:`${t('days')[d.getUTCDay()]} ${d.getUTCDate()} ${t('mons')[d.getUTCMonth()]}  ${hh}:${mm}`;$('#mclock').textContent=`${hh}:${mm}`}
+function menuHTML(k){
+ if(k==='sys')return `<button data-open="about">${t('aboutthis')}</button><button data-act="lamp">${lit?t('lampOff'):t('lampOn')}</button><hr><button data-open="trash">${t('trash')}</button>`;
+ if(k==='work')return ALL.map(x=>`<button data-open="${x.id}">${esc(x[L].lb[0])}<small>${esc(x[L].lb[1])}</small></button>`).join('')+`<hr><button data-open="work">${t('allwork')}</button>`;
+ if(k==='about')return `<button data-open="about">${t('aboutme')}</button><button data-open="cv">${t('cv')}</button><button data-open="team">${t('lead')}</button>`;
+ return `<button data-open="mail">${t('mail')}<small>${EMAIL}</small></button><a href="${TGURL}" target="_blank" rel="noopener">${t('tg')}<small>@sashax2</small></a><hr><button data-act="copy">${t('copy')} ${EMAIL}</button>`}
+let openMenu=null;
+function showMenu(btn){const m=$('#menu');$$('.mb').forEach(b=>b.classList.remove('on'));
+ if(!btn){m.classList.remove('on');openMenu=null;return}
+ openMenu=btn.dataset.menu;btn.classList.add('on');m.innerHTML=menuHTML(openMenu);m.classList.add('on');
+ const r=btn.getBoundingClientRect();m.style.left=Math.min(r.left,innerWidth-m.offsetWidth-8)+'px'}
+$$('.mb').forEach(b=>{b.addEventListener('click',e=>{e.stopPropagation();showMenu(openMenu===b.dataset.menu?null:b)});b.addEventListener('mouseenter',()=>{if(openMenu&&openMenu!==b.dataset.menu)showMenu(b)})});
+
+/* ---------- desktop icons ---------- */
+const POS={};
+function thumbHTML(x){return x.kind==='case'?`<span class="th"><img class="lg" src="${LG[x.id]}" alt="" draggable="false"></span>`:`<span class="th">${folderSVG(x.id)}</span>`}
+function iconHTML(x,inFinder){return `<button class="ico" data-id="${x.id}" ${inFinder?`data-open="${x.id}"`:''} aria-label="${esc(x[L].lb.join(' — '))}">${thumbHTML(x)}<span class="lb">${esc(x[L].lb[0])}<small>${esc(x[L].lb[1])}</small></span></button>`}
+function buildDesk(){const d=$('#desk');d.innerHTML=ALL.map(x=>iconHTML(x)).join('');layout();
+ $$('.ico',d).forEach(el=>{const id=el.dataset.id;
+  let st=null;
+  el.addEventListener('pointerdown',e=>{if(e.button)return;st={x:e.clientX,y:e.clientY,l:el.offsetLeft,t:el.offsetTop,drag:false};el.setPointerCapture(e.pointerId);select(el)});
+  el.addEventListener('pointermove',e=>{if(!st)return;const dx=e.clientX-st.x,dy=e.clientY-st.y;if(!st.drag&&Math.hypot(dx,dy)>5)st.drag=true;
+   if(st.drag){const nx=Math.max(0,Math.min(innerWidth-106,st.l+dx)),ny=Math.max(0,Math.min(innerHeight-150,st.t+dy));el.style.left=nx+'px';el.style.top=ny+'px';POS[id]={x:nx,y:ny,m:1}}});
+  el.addEventListener('pointerup',()=>{if(st&&st.drag)el.dataset.dragged='1';st=null});
+  el.addEventListener('click',()=>{if(el.dataset.dragged){delete el.dataset.dragged;return}el.classList.add('opening');setTimeout(()=>el.classList.remove('opening'),380);openWin(id,el)})})}
+function select(el){$$('#desk .ico').forEach(i=>i.classList.toggle('sel',i===el))}
+/* hand-placed scatter (centre of icon, % of free area), nudged apart at any size */
+const SCAT={wide:{skid:[15,22],bizzy:[67,11],volga:[87,34],rostics:[33,52],haval:[58,63],concepts:[7,56],ideas:[22,84],mechanics:[81,76],more:[93,8]},
+ phone:{skid:[16,30],bizzy:[83,30],volga:[48,44],rostics:[17,57],haval:[81,53],more:[46,65],concepts:[16,81],ideas:[79,74],mechanics:[50,86],trash:[86,92]}};
+const JIT={};for(const k of [...Object.keys(SCAT.phone),'skid'])JIT[k]=[Math.random()*20-10,Math.random()*20-10];
+function scatter(map,ids,A,W,H,fixed=[]){const G=8,b={x:LX*geo.s+geo.ox,y:LY*geo.s+geo.oy,r:LR*geo.s+18};
+ const P=ids.map(id=>({id,x:A.x+A.w*map[id][0]/100-W/2+JIT[id][0],y:A.y+A.h*map[id][1]/100-H/2+JIT[id][1]}));
+ const all=[...P,...fixed.map(f=>({...f,fx:1}))];
+ for(let it=0;it<80;it++){for(let i=0;i<all.length;i++){const p=all[i];
+  for(let k=i+1;k<all.length;k++){const q=all[k];const ox=Math.min(p.x,q.x)+W+G-Math.max(p.x,q.x),oy=Math.min(p.y,q.y)+H+G-Math.max(p.y,q.y);
+   if(ox>0&&oy>0){const wp=p.fx?0:q.fx?1:.5,wq=1-wp;if(ox<oy){const d=p.x<q.x?-ox:ox;p.x+=d*wp;q.x-=d*wq}else{const d=p.y<q.y?-oy:oy;p.y+=d*wp;q.y-=d*wq}}}
+  if(p.fx)continue;
+  const cx=Math.max(p.x,Math.min(b.x,p.x+W)),cy=Math.max(p.y,Math.min(b.y,p.y+H)),dd=Math.hypot(cx-b.x,cy-b.y);
+  if(dd<b.r){const mx=p.x+W/2-b.x,my=p.y+H/2-b.y,m=Math.hypot(mx,my)||1,pu=b.r-dd+2;p.x+=mx/m*pu;p.y+=my/m*pu}
+  p.x=Math.max(A.x,Math.min(A.x+A.w-W,p.x));p.y=Math.max(A.y,Math.min(A.y+A.h-H,p.y))}}
+ return P}
+function layout(){if(mobile)return;const vw=innerWidth,vh=innerHeight,W=106,H=118;
+ const free=ALL.filter(x=>!(POS[x.id]&&POS[x.id].m)).map(x=>x.id),fixed=ALL.filter(x=>POS[x.id]&&POS[x.id].m).map(x=>({x:POS[x.id].x,y:POS[x.id].y+32}));
+ for(const p of scatter(SCAT.wide,free,{x:10,y:42,w:vw-20,h:vh-42-96},W,H,fixed))POS[p.id]={x:p.x,y:p.y-32};
+ for(const it of ALL){const el=$(`#desk .ico[data-id="${it.id}"]`);if(el){el.style.left=POS[it.id].x+'px';el.style.top=POS[it.id].y+'px'}}}
+function layoutPhone(){if(!mobile)return;const top=$('.sbar').getBoundingClientRect().bottom+4,bot=$('#mdock').getBoundingClientRect().top-6;
+ const els=$$('#mgrid .app'),ids=els.map(e=>e.dataset.k);
+ const P=scatter(SCAT.phone,ids,{x:4,y:top,w:innerWidth-8,h:bot-top},78,94);
+ P.forEach((p,i)=>{els[i].style.left=p.x+'px';els[i].style.top=p.y+'px'})}
+$('#desk').addEventListener('pointerdown',e=>{if(e.target.id==='desk')select(null)});
+
+/* ---------- widget, dock, home ---------- */
+const ICO={work:'m/ic-work.png',notes:'m/ic-notes.png',tg:'m/ic-tg.png',mail:'m/ic-mail.png',trash:'m/ic-trash.png'};
+const DOCK=[['work','work'],['notes','about'],['tg',null],['mail','mail'],['|'],['trash','trash']];
+function dockHTML(mob){const sv=k=>`<img src="${ICO[k]}" alt="" draggable="false">`;return DOCK.filter(d=>!mob||['work','notes','tg','mail'].includes(d[0])).map(([k,o])=>{if(k==='|')return '<span class="sep" aria-hidden="true"></span>';
+ const lab=k==='work'?t('allwork'):k==='notes'?t('notes'):t(k);
+ return k==='tg'?`<a class="dk" href="${TGURL}" target="_blank" rel="noopener" aria-label="Telegram @sashax2">${sv('tg')}<span class="tip">Telegram · @sashax2</span></a>`:`<button class="dk" data-open="${o}" data-k="${k==='notes'?'notes':o}" aria-label="${esc(lab)}">${sv(k)}<span class="tip">${esc(lab)}</span></button>`}).join('')}
+function homeHTML(){return ALL.map(x=>`<button class="app" data-open="${x.id}" data-k="${x.id}"><span class="ai ${x.kind==='folder'?'fl':''}">${x.kind==='case'?`<img src="${LG[x.id]}" alt="">`:x.items.slice(0,4).map(it=>`<img src="${U(it.img)}" alt="">`).join('')}</span><span>${esc(x[L].lb[0])}</span></button>`).join('')+`<button class="app" data-open="trash" data-k="trash"><span class="ai tr"><img src="${ICO.trash}" alt=""></span><span>${t('trash')}</span></button>`}
+function markRun(){$$('.dk[data-k]').forEach(d=>d.classList.toggle('run',!!W[d.dataset.k]))}
+
+/* ---------- window contents ---------- */
+const media=(m,alt,cls='')=>m.post?tgPost(m.post):m.tg?tgPost('haval'):m.url&&m.play?`<a class="playl" href="${m.url}" target="_blank" rel="noopener"><img class="${cls}" src="${U(m.img)}" alt="${esc(alt)}" loading="lazy"><span>${esc(m.play[L])} ↗</span></a>`:m.video?`<video class="${cls}" src="${U(m.video)}" poster="${U(m.poster||m.img)}" controls playsinline preload="none" aria-label="${esc(alt)}"></video>`:`<img class="${cls}" src="${U(m.img)}" alt="${esc(alt)}" loading="lazy">`;
+/* Telegram posts, rebuilt: swipeable halves, GIFs, emoji buttons, tappable reactions, a working comment */
+const ECL='<i class="ecl" aria-label="эклер"></i>',ECL2='<i class="ecl v" aria-hidden="true"></i>';
+const CARSVG='<svg class="mqcar" viewBox="0 0 120 44" aria-hidden="true"><path d="M8 30c0-4 3-6 8-7l18-3 14-10c3-2 7-3 11-3h20c5 0 9 2 12 5l8 8c7 1 13 3 13 9v6H8z" fill="currentColor"/><circle cx="32" cy="36" r="8" fill="#14171b" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="36" r="8" fill="#14171b" stroke="currentColor" stroke-width="3"/><path d="M52 14h16v9H44zM72 14h12l8 9H72z" fill="#14171b" opacity=".55"/></svg>';
+const DRV=[['🕐','Выезжаю заранее, чтобы потом спокойно постоять в пробке.'],['🎵','Выбираю песню дольше, чем еду.'],['🎉','Могу забыть день рождения друга, но помню каждую яму на дороге.'],
+ ['➡️','Включаю поворотники, даже когда выхожу из комнаты.'],['📱','У меня в телефоне больше фотографий машины, чем селфи.'],['🗣️','Могу час рассказывать про свою машину человеку, который просто спросил, как дела.'],
+ ['🅿️','Выбираю парковочное место так, будто покупаю квартиру.'],['🚶','Даже когда иду пешком, мысленно оцениваю дорожную ситуацию.'],['🚙','Если я еду без музыки, значит уже наехал на кочку.'],
+ ['😄','Моя машина видела больше моих эмоций, чем семейный чат.'],['📦','В моем багажнике вещей больше, чем в квартире.'],['🔕','Мне не нужен психолог, мне нужен полный бак и час тишины.']];
+const POSTS={
+haval:{ch:'GWM | HAVAL Россия',parts:[['car',['hv-top1','hv-top2'],'top'],['car',['hv-b1','hv-b2','hv-b3','hv-b4','hv-b5'],'bot'],
+  ['text','Сложный участок — не повод менять маршрут, <b>HAVAL DARGO</b> готов двигаться дальше.<br><br>Грунтовка, колея и затяжной подъём больше не причины для смены маршрута. Возможности полноприводного кроссовера помогают уверенно двигаться дальше, даже когда заканчивается асфальт.<br><br>И налегке, и с грузом — уверенно по любым дорогам 😎']],
+  re:[['🔥',53],['👍',20],['😍',12],['❤️',11],['😁',4],['👏',3],['❤️‍🔥',3],['😎',3],['🥰',2],['🤩',1]],views:'14.8K',time:'21:01',cm:{n:16,url:'https://t.me/HavalRussiaOfficial/1990'}},
+eclair:{ch:'Азбука вкуса Карьера',parts:[['gif','ecl-1'],['cap',ECL+' Сегодня отмечаем День эклера '+ECL2],['gif','ecl-2'],
+  ['text','Невесомое заварное тесто и нежный крем — всё это результат кропотливого труда наших кондитеров. Давайте поздравим их и скажем спасибо за идеальный баланс вкуса и эстетику в каждой детали 🤎<br><br>Специально к празднику мы <b>добавили реакцию эклера. Она официально заряжена на отличный день: нажмите на '+ECL+', и шансы</b> полакомиться любимым десертом вырастут в разы ✨']],
+  re:[[ECL,38],['🥰',10],['👏',8],['❤️',1]],views:'1073',time:'15:01',cm:{label:'Прокомментировать',url:'https://t.me/careerav/2775'}},
+volga:{dark:1,parts:[['album',['vg-1','vg-2','vg-3','vg-4','vg-5','vg-6']],
+  ['text','Орел или решка?<br><br>Наша жизнь — череда выборов. Одни простые, а другие гораздо сложнее.<br><br>Поспать подольше и поехать на такси или встать вовремя и добираться на метро? Приготовить ужин или заказать доставку? А вот Джоан (Элизабет Олсен) из <u class="tgu">«Вечности»</u> предстоит решить, с кем разделить бесконечную жизнь в ином мире.<br><br>Давайте поиграем! Правила просты: сохраняйте постер фильма и присылайте свои варианты в комментарии.<br><br>Выбирайте: сделать мем и собрать кучу реакций или пройти мимо👍<br><br><i><u class="tgu">Вольга про кино</u></i>']],
+  re:[['❤️',29],['<img class="remo" src="m/emo-volga.png" alt="Вольга">',14],['🔥',12]],views:'2K',time:'12:05',cm:{n:55}},
+rostics:{ch:'ROSTIC’S',chc:'#c8682c',parts:[['voice'],['quote','*неразборчиво<br>Блин, вам точно надо это попробовать…<br>*звук жевания<br>Это просто какой-то отвал…<br>*звук жевания<br>Нежнейший<br>чизкейк…<br>А карамель…<br>Солёная, прикиньте!<br>*шуршание салфетки<br>Я сейчас даже нормально объяснить не могу, насколько это вкусно…<br>*долгая пауза<br>Короче, бегите попробовать<br><br><i>*Идёт расшифровка сообщения…</i>'],
+  ['text','Тут нам прислали часовое голосовое, так что проще посмотреть расшифровку.<br><br>Чизкейк с солёной карамелью — тот самый случай, когда сначала хотел сказать пару слов, а в итоге просто молча доедаешь до последней крошки'],
+  ['quote','<img class="qlogo" src="m/lg-rostics.png" alt=""><b>Мы в других соцсетях:</b><br><span class="tgl">VK</span> / <span class="tgl">TIK TOK</span> / <span class="tgl">MAX</span>','fit']],
+  re:[['🔥',79],['❤️',56],['😁',25],['🍗',21],['🤪',6],['❤️‍🔥',3]],views:'29.2K',time:'16:05'},
+drivers:{ch:'GWM | HAVAL Россия',parts:[['mq'],['text','Сегодня предлагаем сыграть в игру «Какой я водитель?» 🛞<br><br>Выбирайте эмодзи, который нравится больше всего, нажимайте на него и вставляйте скопированную фразу в комментарии. Посмотрим, какие водители собрались в нашем канале!'],['btns'],
+  ['text','И без подарков не оставим! В честь праздника подготовили <span class="tgl">11 стикеров с HAVAL</span> на все случаи жизни. Добавляйте стикерпак и делитесь с друзьями.<br><br>Желаем зелёных светофоров, свободных парковок и чтобы навигатор никогда не говорил «Маршрут перестроен» 🩵']],
+  re:[['❤️',27],['❤️‍🔥',13],['🩵',11],['👍',6],['🎁',4],['🤩',2],['😎',2],['🛞',2],['🔥',1],['👏',1]],views:'12.9K',time:'14:01',cm:{n:146},comment:true}};
+const RS={};let MYC=null;try{MYC=JSON.parse(localStorage.getItem('2s-cmt')||'null')}catch(e){}
+const ruPl=(n,f)=>f[n%10===1&&n%100!==11?0:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?1:2];
+const WAVE=[2,2,3,2,4,3,9,4,12,6,13,3,11,13,12,5,13,10,4,3,12,6,4,9,13,12,13,11,13,12,13,6,4,3,2,3,4,2];
+const PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>',PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>';
+const QUO='<svg class="qi" viewBox="0 0 16 14" aria-hidden="true"><path d="M1 13V8.2C1 4.6 2.6 2 6 1l.6 1.6C4.8 3.4 4 4.8 4 6.6h3V13zm8 0V8.2C9 4.6 10.6 2 14 1l.6 1.6C12.8 3.4 12 4.8 12 6.6h3V13z" fill="currentColor"/></svg>';
+let VOX=null;
+function voiceToggle(btn){const wrap=btn.closest('.vb'),bars=$$('.vwave i',wrap),vt=$('.vt',wrap);
+ if(VOX&&VOX.btn===btn){clearInterval(VOX.t);btn.innerHTML=PLAY;btn.classList.remove('on');wrap.classList.remove('play');VOX=null;return}
+ if(VOX){clearInterval(VOX.t);VOX.btn.innerHTML=PLAY;VOX.btn.classList.remove('on');VOX.btn.closest('.vb').classList.remove('play')}
+ let sec=0;const total=4704;btn.innerHTML=PAUSE;btn.classList.add('on');wrap.classList.add('play');
+ VOX={btn,t:setInterval(()=>{if(!btn.isConnected){clearInterval(VOX.t);VOX=null;return}sec++;const m=Math.floor(sec/60),ss=String(sec%60).padStart(2,'0');vt.textContent=`${m}:${ss}`;const k=Math.max(1,Math.round(bars.length*sec/total));bars.forEach((b,j)=>b.classList.toggle('pl',j<k))},1000)};
+ vt.textContent='0:00';bars[0].classList.add('pl');toast(L==='en'?'It runs 1 hour 18 minutes. The transcript is right below ↓':'Тут 1 час 18 минут. Расшифровка прямо под ним ↓')}
+const tgArrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M11 5.5 4.5 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const COPY='<svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="1.5" width="9" height="10" rx="2.2" fill="currentColor"/><rect x="2" y="4.5" width="9" height="10" rx="2.2" fill="currentColor" stroke="#f1f1f4" stroke-width="1.4"/></svg>';
+function tgCar(list,lab){return `<div class="tgc"><div class="tgtrack" tabindex="0" aria-label="${lab}">${list.map(f=>`<img src="m/${f}.jpg" alt="" draggable="false">`).join('')}</div><button class="tga l" data-tga="-1" aria-label="Previous">${tgArrow}</button><button class="tga r" data-tga="1" aria-label="Next">${tgArrow}</button><div class="tgd" aria-hidden="true">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`}
+function tgRe(pid,i){const [e,n]=POSTS[pid].re[i],on=!!(RS[pid]&&RS[pid][i]);return `<button class="tgre${on?' on':''}" data-re="${pid}:${i}" aria-pressed="${on}"><span>${e}</span><b>${n+(on?1:0)}</b></button>`}
+function tgCmN(pid){const c=POSTS[pid].cm;if(!c)return '';if(!c.n)return c.label;const n=c.n+(POSTS[pid].comment&&MYC?1:0);return `${n} ${ruPl(n,['комментарий','комментария','комментариев'])}`}
+function tgPart(pt){const [k,v,x]=pt;
+ if(k==='car')return tgCar(v,x==='top'?(L==='en'?'Top half: the car':'Верх: машина'):(L==='en'?'Bottom half: the road':'Низ: дорога'));
+ if(k==='gif')return `<div class="tgg"><video src="m/${v}.mp4" poster="m/${v}.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><span class="gifb">GIF</span></div>`;
+ if(k==='mq'){const it=`<span>${CARSVG}С ДНЁМ АВТОМОБИЛИСТА!</span>`;return `<div class="tgg mq" aria-label="С Днём автомобилиста!"><div class="mqt" aria-hidden="true">${it+it+it+it}</div><span class="gifb">GIF</span></div>`}
+ if(k==='cap')return `<div class="tgcap">${v}</div>`;
+ if(k==='album')return `<div class="tgal">${v.map((f,i)=>i<v.length-1?`<img src="m/${f}.jpg" alt="" loading="lazy" draggable="false">`:`<div class="tgbl"><img src="m/${f}.jpg" alt="" loading="lazy" draggable="false"><textarea class="mbx l" maxlength="40" rows="2" placeholder="${L==='en'?'Your pick':'Ваш вариант'}" aria-label="${L==='en'?'Left option':'Левый вариант'}"></textarea><textarea class="mbx r" maxlength="40" rows="2" placeholder="${L==='en'?'Your pick':'Ваш вариант'}" aria-label="${L==='en'?'Right option':'Правый вариант'}"></textarea></div>`).join('')}</div>`;
+ if(k==='quote')return `<blockquote class="tgq${x?' fit':''}">${v}${QUO}</blockquote>`;
+ if(k==='voice')return `<div class="tgv"><div class="vb"><button class="vplay" data-voice aria-label="${L==='en'?'Play the voice message':'Слушать голосовое'}">${PLAY}</button><div class="vmid"><div class="vwave" aria-hidden="true">${WAVE.map(h=>`<i style="height:${h}px"></i>`).join('')}</div><div class="vinfo"><span class="vt">1:18:24</span><i class="vdot"></i></div></div><span class="vtr" aria-hidden="true">→A</span><span class="vtm">14:22<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5 4 9.5 10 2.5M7.5 9.5 8.5 10.5 15 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>`;
+ if(k==='btns')return `<div class="tgbt">${DRV.map(([e],i)=>`<button class="tgk" data-ph="${i}" aria-label="${esc(DRV[i][1])}"><span>${e}</span>${COPY}</button>`).join('')}</div>`;
+ return `<p class="tgt">${v}</p>`}
+function tgMine(){if(!MYC)return '';const me=L==='en'?'You':'Вы';return `<div class="tgcmt"><span class="ava" aria-hidden="true">${me[0]}</span><div class="bub"><b>${me}</b><p>${esc(MYC.text)}</p><time>${esc(MYC.time)}</time></div></div>`}
+function tgPost(pid){const P=POSTS[pid],c=P.cm||{},head=P.ch?`<div class="tgn"${P.chc?` style="color:${P.chc}"`:''}>${P.ch}</div>`:'',cmIn=c.n?`<span class="av"><i></i><i></i><i></i></span><span data-cmn="${pid}">${tgCmN(pid)}</span>`:`<svg class="bubi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.4-9 7.8 0 2.4 1.2 4.5 3.2 6L5.5 21l4.2-2.2c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.8s-4-7.8-9-7.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${c.label}`;
+ const chev='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+ const thread=P.comment?`<div class="tgth"><div class="tgmine" data-mine="${pid}">${tgMine()}</div><form class="tgf"><input class="tgi" maxlength="280" autocomplete="off" placeholder="${L==='en'?'Write a comment…':'Комментарий…'}" aria-label="${L==='en'?'Comment':'Комментарий'}"><button type="submit" aria-label="${L==='en'?'Send':'Отправить'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4.5-6.2z" fill="currentColor"/></svg></button></form><p class="tgnote">${L==='en'?'Your comment stays in your browser only; a new one replaces the old.':'Комментарий виден только в вашем браузере; новый заменяет старый.'}</p></div>`:'';
+ return `<div class="tgw${P.dark?' dark':''}"><div class="tgb">${head}${P.parts.map(tgPart).join('')}
+ <div class="tgrs">${P.re.map((_,i)=>tgRe(pid,i)).join('')}</div>
+ <div class="tgm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C6.5 5 2.7 9.4 1.6 12c1.1 2.6 4.9 7 10.4 7s9.3-4.4 10.4-7C21.3 9.4 17.5 5 12 5zm0 11.2a4.2 4.2 0 1 1 0-8.4 4.2 4.2 0 0 1 0 8.4zm0-6.4a2.2 2.2 0 1 0 0 4.4 2.2 2.2 0 0 0 0-4.4z" fill="currentColor"/></svg>${P.views}<span>${P.time}</span></div>
+ ${!P.cm?'':c.url?`<a class="tgcm" href="${c.url}" target="_blank" rel="noopener">${cmIn}${chev}</a>`:`<div class="tgcm">${cmIn}${chev}</div>`}
+</div>${thread}</div>`}
+function tgGo(car,dir){const tr=$('.tgtrack',car),n=tr.children.length,i=Math.round(tr.scrollLeft/tr.clientWidth),j=(i+dir+n)%n;tr.scrollTo({left:j*tr.clientWidth,behavior:RM.matches?'auto':'smooth'})}
+document.addEventListener('scroll',e=>{const tr=e.target;if(!tr.classList||!tr.classList.contains('tgtrack'))return;const i=Math.round(tr.scrollLeft/tr.clientWidth);$$('.tgd i',tr.parentNode).forEach((d,k)=>d.classList.toggle('on',k===i))},true);
+document.addEventListener('submit',e=>{const f=e.target.closest('.tgf');if(!f)return;e.preventDefault();const inp=$('.tgi',f),v=inp.value.trim();if(!v)return;
+ const d=new Date(Date.now()+5*3600e3);MYC={text:v.slice(0,280),time:String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
+ try{localStorage.setItem('2s-cmt',JSON.stringify(MYC))}catch(err){}inp.value='';
+ $$('[data-mine="drivers"]').forEach(m=>m.innerHTML=tgMine());$$('[data-cmn="drivers"]').forEach(x=>x.textContent=tgCmN('drivers'))});
+function tgPhrase(i,btn){const ph=DRV[i][1];try{navigator.clipboard&&navigator.clipboard.writeText(ph).catch(()=>{})}catch(err){}
+ const th=btn.closest('.tgw')&&$('.tgi',btn.closest('.tgw'));if(th){th.value=ph;if(!mobile)th.focus({preventScroll:true})}
+ btn.classList.remove('hit');void btn.offsetWidth;btn.classList.add('hit');toast(L==='en'?'Phrase copied — send it as a comment below':'Фраза скопирована — отправьте её в комментарий ниже')}
+function caseHTML(c){const d=c[L],e=c.en;
+ const res=d.res.map(([n,s],i)=>{const w=/[A-Za-zА-Яа-я]{3}/.test(n);return `<div><b class="${w?'w':''} ${i===0?'ov':''}">${esc(n)}</b><span>${esc(s)}</span></div>`}).join('');
+ const links=(c.links?c.links[L]:[]).map(([a,h])=>`<a class="lnk" href="${h}" target="_blank" rel="noopener">${esc(a)}</a>`).join('');
+ const p=c.press&&c.press[L];
+ const gal=(c.gal||[]).map(g=>`<figure>${media(g,g[L]||d.t)}${g[L]?`<figcaption>${esc(g[L])}</figcaption>`:''}</figure>`).join('');
+ return `<div class="cs"><div class="chd"><div class="media">${media(c.media,d.t)}</div><div>
+  <div class="kick"><span class="chip">${c.logo?`<img src="${U(c.logo)}" alt="${esc(d.brand)}">`:esc(d.brand)}</span></div>
+  ${L==='en'&&e.ctx?`<p class="ctx">${esc(e.ctx)}</p>`:''}
+  <h2 class="t">${esc(d.t)}</h2>
+  <dl class="tsr"><div><dt>${t('task')}</dt><dd>${esc(d.task)}</dd></div><div><dt>${t('sol')}</dt><dd>${esc(d.sol)}</dd></div></dl></div></div>
+  ${c.resImg?`<div class="res onimg" style="background-image:url(${U(c.resImg)})"><div class="rp">${res}</div></div>`:`<div class="res">${res}</div>`}
+  <div><p class="role"><b>${t('role')}</b> ${esc(d.role)}</p>${d.cred?`<p class="cred">${esc(d.cred)}</p>`:''}</div>
+  ${links?`<div class="links">${links}</div>`:''}
+  ${p?`<a class="press" href="${c.press.url}" target="_blank" rel="noopener"><small>${esc(p[0])}</small><q>${esc(p[1])}</q><span>${esc(p[2])}</span></a>`:''}
+  ${gal?`<div class="gal">${gal}</div>`:''}</div>`}
+function cardHTML(it){const [br,h,p,k]=it[L];const m=it.video?{video:it.video,poster:it.img}:{img:it.img};
+ const kk=k?(it.url?`<a class="k" href="${it.url}" target="_blank" rel="noopener">${esc(k)}</a>`:`<span class="k">${esc(k)}</span>`):'';
+ return `<article class="card"><div class="m${it.fit?' c':''}">${media(m,h)}</div><div class="c"><span class="br">${esc(br)}</span><h3>${esc(h)}</h3>${p?`<p>${esc(p)}</p>`:''}${kk}</div></article>`}
+function folderHTML(f){const d=f[L];
+ if(f.id==='mechanics')return `<div class="fd"><h2>${esc(d.t)}</h2><p class="lede">${esc(d.lede)}</p><div class="mechs">${f.items.map(it=>{const [br,h,p,k]=it[L];if(!it.post)return cardHTML(it);return `<article class="mech"><div class="mcap"><span class="br">${esc(br)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p>${k?`<span class="k">${esc(k)}</span>`:''}</div>${tgPost(it.post)}</article>`}).join('')}</div>${d.note?`<p class="note">${d.note}</p>`:''}</div>`;
+ const cards=f.items.map(cardHTML).join('');
+ return `<div class="fd"><h2>${esc(d.t)}</h2><p class="lede">${esc(d.lede)}</p><div class="cards ${f.big?'big':''}">${cards}</div>${d.note?`<p class="note">${d.note}</p>`:''}</div>`}
+function logosHTML(){return LOGOS.filter(l=>!(L==='en'&&l[2]==='ru')).map(([id,n])=>`<span>${id?`<img src="${U(id)}" alt="${esc(n)}" loading="lazy">`:esc(n)}</span>`).join('')}
+function notesHTML(tab){const tabs=[['about',t('aboutme'),L==='en'?'Who, where, what':'Кто, где, о чём'],['cv',t('cv'),L==='en'?'Experience and tools':'Опыт и инструменты'],['team',t('lead'),L==='en'?'Briefs, people, growth':'ТЗ, люди, рост']];
+ const key=tab==='team'?'lead':tab;
+ return `<div class="nt"><nav role="tablist">${tabs.map(([k,a,b])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${esc(a)}<small>${esc(b)}</small></button>`).join('')}</nav><article>${NOTES[L][key].replace('@LOGOS@',logosHTML())}</article></div>`}
+function mailHTML(){return `<div class="ml"><div class="f"><span>${t('to')}</span><b>${EMAIL}</b><button class="mini" data-act="copy">${t('copy')}</button></div><div class="f"><span>${t('subj')}</span><span>${esc(t('subjText'))}</span></div><textarea id="mbody" aria-label="Message" placeholder="${esc(t('ph'))}"></textarea><div class="act"><a class="btn" id="msend" href="#">${t('mailapp')}</a><a class="btn g" href="${TGURL}" target="_blank" rel="noopener">Telegram @sashax2</a></div></div>`}
+let fbN=0;
+function fbHTML(){const q=fbN>=5?t('fbq3'):fbN>=3?t('fbq2'):t('fbq');return `<div class="al">${SVG.fb.replace('<svg','<svg class="warn"')}<p id="fbq">${esc(q)}</p><div class="stage"><span class="logo" id="fblogo" style="transform:scale(${Math.pow(1.45,fbN>=5?0:fbN)})">LOGO</span></div><div class="bt"><button data-act="bigger">${fbN>=3&&fbN<5?t('pop'):t('bigger')}</button><button class="pri" data-act="defend">${t('defend')}</button></div></div>`}
+function trashHTML(){const j=t('junk');return `<ul class="tr">${j.map(([n,s])=>`<li><span>${esc(n)}</span><small>${s}</small></li>`).join('')}</ul><div class="act"><span style="flex:1;color:var(--mute);font-size:13px">${j.length} ${L==='ru'?(j.length%10===1&&j.length%100!==11?'объект':[2,3,4].includes(j.length%10)&&![12,13,14].includes(j.length%100)?'объекта':'объектов'):t('items')}</span><button class="btn" data-act="empty">${t('empty')}</button></div>`}
+function workHTML(){return `<div class="fg">${ALL.map(x=>iconHTML(x,true)).join('')}</div>`}
+
+/* ---------- windows ---------- */
+const W={};let Z=20,cascade=0;const TABS=['about','cv','team'];
+function spec(k){const c=BY[k];
+ if(c&&c.kind==='case')return {title:`${c[L].brand} — ${c[L].name}`,w:960,h:720,html:caseHTML(c)};
+ if(c)return {title:c[L].t,w:980,h:720,html:folderHTML(c)};
+ if(k==='notes')return {title:t('notes'),w:900,h:640};
+ if(k==='mail')return {title:t('newmsg'),w:580,h:440,html:mailHTML()};
+ if(k==='error')return {title:t('fb'),w:400,h:420,html:fbHTML()};
+ if(k==='trash')return {title:t('trash'),w:500,h:292,html:trashHTML()};
+ return {title:t('allwork'),w:620,h:430,html:workHTML()}}
+function fill(w,k){const s=spec(k);$('.wt',w).textContent=s.title;w.setAttribute('aria-label',s.title);$('.mx',w).textContent=t('close');
+ $('.wb',w).innerHTML=k==='notes'?notesHTML(w.dataset.tab||'about'):s.html;
+ if(k==='mail')mailLink(w)}
+let PT=null;
+function openWin(id,src){if(TABS.includes(id)){PT=id;if(W.notes)W.notes.dataset.tab=id;const w=openWin('notes',src);PT=null;fill(w,'notes');setHash(id);return w}
+ const k=id;let w=W[k];const fresh=!w,wasMin=!!w&&w.classList.contains('min');
+ if(!w){const s=spec(k);w=document.createElement('section');w.className='win';w.tabIndex=-1;w.setAttribute('role','dialog');w.dataset.k=k;if(k==='notes')w.dataset.tab=PT||'about';
+  w.innerHTML=`<div class="tb"><div class="tl"><button class="r" data-w="close" aria-label="${t('close')}"></button><button class="y" data-w="min" aria-label="Minimise"></button><button class="g" data-w="max" aria-label="Zoom"></button></div><div class="wt"></div><button class="mx" data-w="close"></button></div><div class="wb"></div>`;
+  const vw=innerWidth,vh=innerHeight,ww=Math.min(s.w,vw-60),hh=Math.min(s.h,vh-32-110),n=cascade++%6;
+  w.style.width=ww+'px';w.style.height=hh+'px';
+  w.style.left=Math.max(10,Math.min(vw-ww-10,(vw-ww)/2-70+n*28))+'px';w.style.top=Math.max(40,Math.min(vh-hh-96,48+n*26))+'px';
+  $('#wins').appendChild(w);W[k]=w;drag(w);fill(w,k)}
+ if(src)w._src=src;
+ w.classList.remove('min');focusWin(w);if(wasMin)$$('video[autoplay]',w).forEach(v=>{const p=v.play();p&&p.catch(()=>{})});
+ if((fresh||wasMin)&&src&&!mobile&&!RM.matches){w.style.animation='none';genie(w,src,'in')}
+ if(BY[k]||k==='notes')setHash(k==='notes'?(w.dataset.tab||'about'):k);
+ markRun();return w}
+/* genie: the window is cut into strips that funnel into (or out of) the icon, the nearest strips first */
+function genie(w,src,dir,done){const S=src.getBoundingClientRect(),R=w.getBoundingClientRect();
+ if(!S.width||!R.width){w.style.visibility='';done&&done();return}
+ const N=28,M=18,below=S.top+S.height/2>R.top+R.height/2,host=document.createElement('div');host.className='genie';
+ const ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,cl=x=>Math.max(0,Math.min(1,x)),lp=(a,b,t)=>a+(b-a)*t,sc=$('.wb',w).scrollTop;
+ const base=w.cloneNode(true);base.classList.remove('max','min');base.removeAttribute('tabindex');base.querySelectorAll('video').forEach(v=>{v.removeAttribute('autoplay');v.removeAttribute('src');v.preload='none'});
+ Object.assign(base.style,{left:R.left+'px',top:R.top+'px',width:R.width+'px',height:R.height+'px',animation:'none',visibility:'visible',backdropFilter:'none',webkitBackdropFilter:'none',background:'var(--wsolid)',zIndex:'auto',boxShadow:'none'});
+ const dist=u=>below?1-u:u; /* 0 = edge nearest the icon */
+ const Y=(u,t)=>lp(R.top+R.height*u,S.top+S.height*u,ez(cl((t-dist(u)*.42)/.58)));
+ const Hq=(u,t)=>ez(cl(t*1.55-dist(u)*.55));
+ const strips=[],h=R.height/N;
+ for(let k=0;k<N;k++){const c=k?base.cloneNode(true):base,t0=h*k,u0=k/N,u1=(k+1)/N,um=(k+.5)/N,fr=[];
+  c.style.clipPath=`inset(${Math.max(0,t0-.75)}px 0 ${Math.max(0,R.height-t0-h-.75)}px 0)`;c.style.transformOrigin=`${R.width/2}px ${t0}px`;
+  for(let i=0;i<=M;i++){const t=dir==='out'?i/M:1-i/M,y0=Y(u0,t),y1=Y(u1,t),q=Hq(um,t);
+   fr.push({transform:`translate(${lp(R.left+R.width/2,S.left+S.width/2,q)-(R.left+R.width/2)}px,${y0-(R.top+t0)}px) scale(${lp(1,S.width/R.width,q)},${Math.max(.001,(y1-y0)/h)})`,opacity:t>.86?1-(t-.86)/.14*.95:1})}
+  host.appendChild(c);strips.push([c,fr])}
+ document.body.appendChild(host);host.querySelectorAll('.wb').forEach(b=>b.scrollTop=sc);w.style.visibility='hidden';
+ let left=N;for(const [c,fr] of strips)c.animate(fr,{duration:dir==='out'?500:560,easing:'linear',fill:'forwards'}).onfinish=()=>{if(--left)return;if(dir==='in')w.style.visibility='';host.remove();done&&done()}}
+function minWin(w){setHash('');const s=w._src&&w._src.isConnected&&w._src.getBoundingClientRect().width?w._src:$('#dock');
+ if(mobile||RM.matches){w.classList.add('min');return}
+ $$('video',w).forEach(v=>v.pause());genie(w,s,'out',()=>{w.classList.add('min');w.style.visibility=''})}
+function focusWin(w){w.style.zIndex=++Z;$$('.win').forEach(x=>x.classList.toggle('top',x===w));w.focus({preventScroll:true})}
+function closeWin(w){$$('video',w).forEach(v=>v.pause());delete W[w.dataset.k];markRun();setHash('');
+ if(RM.matches||mobile)w.remove();else{w.style.pointerEvents='none';w.animate([{opacity:1,transform:'none'},{opacity:0,transform:'scale(.96)'}],{duration:160,easing:'ease-in'}).onfinish=()=>w.remove()}
+ const rest=$$('.win:not(.min)').sort((a,b)=>b.style.zIndex-a.style.zIndex);if(rest[0])focusWin(rest[0])}
+function drag(w){const tb=$('.tb',w);let st=null;
+ w.addEventListener('pointerdown',()=>{if(!w.classList.contains('top'))focusWin(w)});
+ tb.addEventListener('pointerdown',e=>{if(e.target.closest('button')||mobile||w.classList.contains('max'))return;st={x:e.clientX,y:e.clientY,l:w.offsetLeft,t:w.offsetTop};tb.setPointerCapture(e.pointerId)});
+ tb.addEventListener('pointermove',e=>{if(!st)return;w.style.left=Math.max(80-w.offsetWidth,Math.min(innerWidth-80,st.l+e.clientX-st.x))+'px';w.style.top=Math.max(32,Math.min(innerHeight-60,st.t+e.clientY-st.y))+'px'});
+ tb.addEventListener('pointerup',()=>st=null);
+ tb.addEventListener('dblclick',e=>{if(!e.target.closest('button'))w.classList.toggle('max')})}
+function setHash(h){try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(e){}}
+function mailLink(w){const a=$('#msend',w),ta=$('#mbody',w);const upd=()=>{a.href=`mailto:${EMAIL}?subject=${encodeURIComponent(t('subjText'))}&body=${encodeURIComponent(ta.value)}`};ta.addEventListener('input',upd);upd()}
+let toastT;function toast(m){const el=$('#toast');el.textContent=m;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),2600)}
+async function copyMail(){try{await navigator.clipboard.writeText(EMAIL);toast(t('copied'))}catch(e){toast(EMAIL)}}
+
+/* ---------- global clicks ---------- */
+/* ---------- launchpad ---------- */
+let lpOpen=false,lpT;
+function lpHTML(q){const qq=(q||'').trim().toLowerCase();
+ const list=ALL.filter(x=>!qq||[x.en.lb.join(' '),x.ru.lb.join(' '),x.en.t,x.ru.t].join(' ').toLowerCase().includes(qq));
+ return list.map(x=>`<button class="lpa" data-lp="${x.id}"><span class="lpi ${x.kind==='folder'?'fl':''}">${x.kind==='case'?`<img src="${LG[x.id]}" alt="">`:x.items.slice(0,4).map(it=>`<img src="${U(it.img)}" alt="">`).join('')}</span><span>${esc(x[L].lb[0])}<small>${esc(x[L].lb[1])}</small></span></button>`).join('')||`<p class="lpe">${t('nothing')}</p>`}
+function openLP(){if(lpOpen)return;lpOpen=true;clearTimeout(lpT);const lp=$('#lp');showMenu(null);$('#lpq').value='';$('#lpq').placeholder=t('search');$('#lpg').innerHTML=lpHTML();
+ lp.classList.remove('launch','on');lp.hidden=false;body.classList.add('lpo');
+ requestAnimationFrame(()=>requestAnimationFrame(()=>lp.classList.add('on')));
+ if(!mobile)setTimeout(()=>{if(lpOpen)$('#lpq').focus({preventScroll:true})},80)}
+function closeLP(launch){if(!lpOpen)return;lpOpen=false;const lp=$('#lp');lp.classList.toggle('launch',!!launch);lp.classList.remove('on');body.classList.remove('lpo');
+ if(document.activeElement===$('#lpq'))$('#lpq').blur();lpT=setTimeout(()=>{if(!lpOpen)lp.hidden=true},400)}
+function lpLaunch(id,btn){const r=$('.lpi',btn).getBoundingClientRect();closeLP(true);
+ setTimeout(()=>{const w=openWin(id,{getBoundingClientRect:()=>r});w._src=$(`#desk .ico[data-id="${id}"]`)||$('#dock [data-open="work"]')},120)}
+$('#lpq').addEventListener('input',e=>{$('#lpg').innerHTML=lpHTML(e.target.value)});
+$('#lpq').addEventListener('keydown',e=>{if(e.key==='Enter'){const f=$('#lpg .lpa');if(f)lpLaunch(f.dataset.lp,f)}});
+document.addEventListener('click',e=>{
+ {const a=e.target.closest('[data-tga]');if(a){tgGo(a.closest('.tgc'),+a.dataset.tga);return}const r=e.target.closest('[data-re]');if(r){const [pid,i]=r.dataset.re.split(':');RS[pid]=RS[pid]||{};RS[pid][i]=!RS[pid][i];r.outerHTML=tgRe(pid,+i);return}const k=e.target.closest('[data-ph]');if(k){tgPhrase(+k.dataset.ph,k);return}const vb=e.target.closest('[data-voice]');if(vb){voiceToggle(vb);return}}
+ if(lpOpen){const a=e.target.closest('[data-lp]');if(a){lpLaunch(a.dataset.lp,a);return}
+  if(e.target.closest('#lp')&&!e.target.closest('.lps')){closeLP();return}}
+ const wb=e.target.closest('[data-w]');if(wb){const w=wb.closest('.win'),a=wb.dataset.w;if(a==='close')closeWin(w);else if(a==='min')minWin(w);else w.classList.toggle('max');return}
+ const tab=e.target.closest('[data-tab]');if(tab){const w=tab.closest('.win');w.dataset.tab=tab.dataset.tab;fill(w,'notes');setHash(tab.dataset.tab);$('.wb',w).scrollTop=0;return}
+ const op=e.target.closest('[data-open]');if(op&&op.dataset.open==='work'&&!op.closest('#desk')){showMenu(null);if(op.classList.contains('dk')){op.classList.remove('bnc');void op.offsetWidth;op.classList.add('bnc')}lpOpen?closeLP():openLP();return}
+ if(op&&!op.closest('#desk')){if(lpOpen)closeLP();const fromMenu=!!op.closest('#menu');showMenu(null);if(op.classList.contains('dk')){op.classList.remove('bnc');void op.offsetWidth;op.classList.add('bnc')}openWin(op.dataset.open,fromMenu?null:op);return}
+ const ac=e.target.closest('[data-act]');if(ac){const a=ac.dataset.act;showMenu(null);
+  if(a==='lamp')setLit(!lit);
+  else if(a==='copy')copyMail();
+  else if(a==='bigger'){fbN++;const w=W.error;if(fbN>=6)fbN=0;fill(w,'error')}
+  else if(a==='defend'){toast(t('defended'));fbN=0;W.error&&closeWin(W.error)}
+  else if(a==='empty')toast(t('emptied'));
+  return}
+ if(!e.target.closest('#menu'))showMenu(null)});
+document.addEventListener('keydown',e=>{if((e.key==='ArrowLeft'||e.key==='ArrowRight')&&e.target.classList&&e.target.classList.contains('tgtrack')){e.preventDefault();tgGo(e.target.parentNode,e.key==='ArrowLeft'?-1:1);return}if(e.key!=='Escape')return;if(lpOpen){closeLP();return}if(openMenu){showMenu(null);return}
+ const top=$$('.win:not(.min)').sort((a,b)=>b.style.zIndex-a.style.zIndex)[0];if(top)closeWin(top)});
+$$('.lang button').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.l)}));
+
+/* ---------- language ---------- */
+function setLang(l){L=l;try{localStorage.setItem('2s-lang',l)}catch(e){}root.lang=l;
+ $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('#m-work').textContent=t('work');$('#m-about').textContent=t('about');$('#m-contact').textContent=t('contact');$('.appn').textContent=t('name');
+ $('#hint').textContent=t('hint');
+ $('#car').textContent=t('name');$('#lpq').placeholder=t('search');if(lpOpen)$('#lpg').innerHTML=lpHTML($('#lpq').value);
+ $('#dock').innerHTML=dockHTML(false);$('#mdock').innerHTML=dockHTML(true);$('#mgrid').innerHTML=homeHTML();
+ layoutPhone();
+ buildDesk();Object.entries(W).forEach(([k,w])=>fill(w,k));markRun();setLit(lit);clock();showMenu(null)}
+
+/* ---------- start ---------- */
+function onResize(){mobile=mq.matches;placeLamp();layout();layoutPhone();clock()}
+wallRes();placeLamp();setLang(L);root.style.setProperty('--oval',`url(${U(OVAL)})`);root.style.setProperty('--oval2',`url(${U(OVAL2)})`);
+addEventListener('resize',()=>{clearTimeout(window.__r);window.__r=setTimeout(onResize,120)});
+setInterval(clock,15000);
+setTimeout(()=>{if(!lit)flash(2)},600);
+function route(){const h=location.hash.slice(1);if(h==='work')openLP();else if(h&&(BY[h]||TABS.includes(h)||['mail','trash'].includes(h)))openWin(h)}
+route();addEventListener('hashchange',route);
+}
+</script>
+</body>
+</html>
