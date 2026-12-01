@@ -1,0 +1,5 @@
+# The site itself carries <meta name="robots" content="noindex">, so crawlers may read the page to see it.
+# Downloadable files and page previews cannot carry that tag, so crawlers are kept away from them entirely.
+User-agent: *
+Disallow: /files/
+Disallow: /pv/

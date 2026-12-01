@@ -15,7 +15,9 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sasha Seryagin's portfolio: a macOS-style desktop with brand case icons and a glowing lightbulb">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://2sasha.com/">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="yandex" content="noindex, nofollow">
 <meta name="theme-color" content="#121019">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%236e4eb3'/%3E%3Ccircle cx='32' cy='27' r='13' fill='%23ffe14d'/%3E%3Crect x='25' y='40' width='14' height='10' rx='3' fill='%23fbf8ff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -73,6 +75,9 @@ body.lit .wp.on{opacity:1}body.peek:not(.lit) .wp.on{opacity:.35}.wp.hot.f{opaci
 .ico.sel .th{background:rgba(255,255,255,.16)}.ico.sel .lb{background:var(--acc);text-shadow:none}
 .fsvg{width:68px;height:58px;display:block;filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));transition:transform .2s}
 .ico:hover .fsvg{transform:scale(1.04)}
+.th img.fimg{width:76px;height:62px;object-fit:contain;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 4px 7px rgba(0,0,0,.5)) drop-shadow(0 1px 1px rgba(0,0,0,.35));transition:transform .24s cubic-bezier(.3,1.6,.5,1);transform-origin:50% 100%;-webkit-user-drag:none}
+.ico:hover .th img.fimg{transform:scale(1.05)}
+.ico.opening .th img.fimg{transform:scale(1.06,.86)}
 .ff{transform-box:fill-box;transform-origin:50% 100%;transition:transform .24s cubic-bezier(.3,1.6,.5,1)}
 .ico.opening .ff{transform:scaleY(.78) skewX(-5deg)}
 .genie{position:fixed;inset:0;z-index:100000;pointer-events:none}
@@ -82,6 +87,18 @@ body.lit .wp.on{opacity:1}body.peek:not(.lit) .wp.on{opacity:.35}.wp.hot.f{opaci
 .btn:hover{filter:brightness(1.12)}
 #dock{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:24px;background:rgba(236,232,250,.2);backdrop-filter:blur(18px) saturate(1.5) brightness(1.15);-webkit-backdrop-filter:blur(18px) saturate(1.5) brightness(1.15);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),inset 0 1.5px 0 rgba(255,255,255,.4),0 10px 30px rgba(0,0,0,.3);z-index:900}
 .dk{position:relative;display:block;width:56px;height:56px;flex:none}
+a.dk,a.app{color:inherit;text-decoration:none}
+.dk.doc img{transform:none}
+.pv{min-height:100%;background:#25212c;display:flex;flex-direction:column}
+.pvbar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px 10px 18px;background:rgba(37,33,44,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+.pvn{font:500 13px/1 var(--ui);color:rgba(255,255,255,.62)}
+.pvdl{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 15px 0 12px;border-radius:999px;background:var(--acc);color:#fff;font:600 14px/1 var(--ui);text-decoration:none;white-space:nowrap;box-shadow:0 1px 0 rgba(255,255,255,.22) inset,0 2px 6px rgba(0,0,0,.35);transition:filter .15s,transform .15s}
+.pvdl svg{width:16px;height:16px;flex:none}.pvdl small{font-size:11.5px;font-weight:600;opacity:.72;margin-left:2px}
+.pvdl:hover{filter:brightness(1.12)}.pvdl:active{transform:scale(.97)}.pvdl:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+.pvp{display:flex;flex-direction:column;align-items:center;gap:16px;padding:18px 16px 26px}
+.pvp img{display:block;width:100%;height:auto;border-radius:4px;box-shadow:0 8px 26px rgba(0,0,0,.45);background:#fff}
+.pv-deck .pvp img{max-width:1060px}.pv-cv .pvp img{max-width:780px}
+.ai.pd img{transform:scale(1.18)}
 .dk.bnc svg,.dk.bnc img{animation:bnc .75s cubic-bezier(.3,.6,.4,1)}
 @keyframes bnc{0%,100%{transform:none}25%{transform:translateY(-20px)}50%{transform:none}68%{transform:translateY(-9px)}84%{transform:none}}
 .dk svg,.dk img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0,0,0,.3));-webkit-user-drag:none}
@@ -128,7 +145,8 @@ body.lit .wp.on{opacity:1}body.peek:not(.lit) .wp.on{opacity:.35}.wp.hot.f{opaci
 .res.onimg{position:relative;display:block;padding:0;aspect-ratio:1200/628;background:#bcd6f2 center/cover no-repeat;overflow:hidden}
 .res.onimg .rp{position:absolute;right:3%;bottom:7%;width:min(57%,480px);display:grid;grid-template-columns:1fr 1fr;gap:12px 20px;padding:18px 20px;border-radius:14px;background:var(--acc);box-shadow:0 12px 30px rgba(40,20,90,.35)}
 .res.onimg b{font-size:clamp(28px,4.4cqi,46px)}.res.onimg span{font-size:13.5px}
-@container (max-width:620px){.res.onimg{aspect-ratio:auto;padding:52.3% 0 10px;background-size:100% auto;background-position:top;background-color:transparent}.res.onimg .rp{position:relative;right:auto;bottom:auto;width:auto;margin:-26px 10px 0;grid-template-columns:1fr}}
+@container (max-width:620px){.res.onimg .rp{right:3%;bottom:5%;width:min(66%,400px);gap:6px 14px;padding:12px 14px;border-radius:12px}.res.onimg b{font-size:clamp(22px,5.2cqi,30px)}.res.onimg span{font-size:12px;margin-top:6px;line-height:1.3}}
+@container (max-width:440px){.res.onimg{aspect-ratio:auto;padding:52.3% 0 0;background-size:100% auto;background-position:top;background-color:transparent;border-radius:14px 14px 0 0;overflow:visible}.res.onimg .rp{position:relative;right:auto;bottom:auto;width:auto;margin:0;border-radius:0 0 14px 14px;box-shadow:none;padding:14px 16px}}
 .role{font-size:16px;margin:0;max-width:70ch}.role b{color:var(--accT)}
 .cred{font-size:13.5px;color:var(--mute);margin:6px 0 0}
 .links{display:flex;gap:8px;flex-wrap:wrap}
@@ -430,13 +448,13 @@ const CASES=[
  press:{url:'https://meduza.io/feature/2026/06/02/m-video-vypustila-ii-reklamu-v-kotoroy-prigozhin-katapultiruetsya-s-samoleta-no-ne-tot-prigozhin-o-kotorom-mozhno-bylo-podumat',
   en:['Meduza','M.Video released an AI ad in which Prigozhin ejects from a plane — but not the Prigozhin you might think','Read on Meduza (in Russian) ↗'],
   ru:['Медуза','«М.Видео» выпустила ИИ-рекламу, в которой Пригожин катапультируется с самолёта','Читать ↗']},
- en:{lb:['M.Video','Skidkolet'],brand:'M.Video',name:'Skidkolet',t:'M.Video became an airline',
+ en:{lb:['M.Video'],brand:'M.Video',name:'Skidkolet',t:'M.Video became an airline',
   ctx:'M.Video is one of Russia’s largest electronics retailers. Skidkolet is a pun: “discount” + “aeroplane”.',
   task:'Turn the White Friday sale, fronted by singer Valeriya and her husband, producer Iosif Prigozhin, into a news story.',
   sol:'M.Video became an airline: Valeriya is the flight attendant, Prigozhin is the pilot, the stores are airports. The bet on the newsworthy meaning of the surname paid off: for most readers it means Yevgeny Prigozhin, the Wagner chief killed in a 2023 plane crash.',
   res:[['18.3M','impressions, ×6.4 the reach KPI'],['36','Telegram channels picked it up in 80 minutes']],
   role:'Idea, concept and every touchpoint: AI film, outdoor, radio, in-store.',cred:'Agency: Family. Production: Pixel.'},
- ru:{lb:['М.Видео','Скидколёт'],brand:'М.Видео',name:'Скидколёт',t:'М.Видео стало авиакомпанией',
+ ru:{lb:['М.Видео'],brand:'М.Видео',name:'Скидколёт',t:'М.Видео стало авиакомпанией',
   task:'Распродажа White Friday с Валерией и Пригожиным, которая станет инфоповодом.',
   sol:'М.Видео стало авиакомпанией: Валерия — стюардесса, Пригожин — пилот, магазины — аэропорты. Ставка на новостной смысл фамилии сработала.',
   res:[['18,3 млн','контактов, ×6,4 к KPI по охвату'],['36','каналов в Telegram за 80 минут']],
@@ -444,20 +462,20 @@ const CASES=[
 {id:'bizzy',logo:'c873ea582bad5e425125ee2057eb5536',thumb:'c57e53db8678ce8d88044fe6e3094041',
  media:{img:'c57e53db8678ce8d88044fe6e3094041'},
  links:{en:[['Case published on RUWARD Award 2026 ↗','https://ruward.ru/award/2026/412061/']],ru:[['Кейс на RUWARD ↗','https://ruward.ru/award/2026/412061/']]},
- en:{lb:['Beeline','Bizzy media'],brand:'Beeline',name:'Bizzy',t:'Bizzy: Beeline’s Telegram media, built from zero',
+ en:{lb:['Beeline'],brand:'Beeline',name:'Bizzy',t:'Bizzy: Beeline’s Telegram media, built from zero',
   ctx:'Beeline is one of Russia’s largest mobile operators.',
   task:'Launch a Beeline media on Telegram from scratch — one that people read even if they are not Beeline customers.',
   sol:'Bizzy writes about culture, trends and memes, and the product fits in natively. Stickers, custom emoji, collabs, contests and reactive content.',
   res:[['3M+','views in 5 months, and #1 by citations among competing channels']],
   role:'Creative lead on the account: tone of voice, positioning, content pillars and content from day one.'},
- ru:{lb:['Билайн','Медиа Биззи'],brand:'Билайн',name:'Биззи',t:'Биззи: Telegram-медиа Билайна с нуля',
+ ru:{lb:['Билайн'],brand:'Билайн',name:'Биззи',t:'Биззи: Telegram-медиа Билайна с нуля',
   task:'Запустить с нуля Telegram-медиа Билайна, которое читают не только абоненты.',
   sol:'Биззи пишет о культуре, трендах и мемах, а продукт встраивается нативно. Стикеры, эмодзи, коллабы, конкурсы и ситуативы.',
   res:[['3 млн+','просмотров за 5 месяцев и №1 по цитируемости среди конкурентов']],
   role:'Лид креатива: ToV, позиционирование, рубрики и контент с первого дня.'}},
 {id:'volga',logo:null,thumb:'e8f3c707e2ec8aee2a3d6a823a241f23',
- media:{img:'e8f3c707e2ec8aee2a3d6a823a241f23',url:'https://t.me/volgafilms/7317',play:{en:'Play the clip on Telegram',ru:'Смотреть клип в Telegram'}},
- gal:[{video:'6b7f9f166c4f296b33927dc41b123757',poster:'3386bcca4c31a3a1f47a8582d87e53f2',en:'Analog horror: a survival guide to Silent Hill',ru:'Аналоговый хоррор: инструкция по выживанию в Сайлент Хилле'},
+ media:{video:'sh-trailer',vRU:'m/sh-trailer-ru.mp4',vEN:'m/sh-trailer-en.mp4',img:'e8f3c707e2ec8aee2a3d6a823a241f23',pEN:'m/sh-trailer-en.jpg'},
+ gal:[{video:'6b7f9f166c4f296b33927dc41b123757',vEN:'m/sh-guide-en.mp4',poster:'3386bcca4c31a3a1f47a8582d87e53f2',en:'Analog horror: a survival guide to Silent Hill',ru:'Аналоговый хоррор: инструкция по выживанию в Сайлент Хилле'},
       {post:'volga',en:'UGC meme contest for “Eternity”. Try it: fill in the blank template.',ru:'UGC-конкурс мемов к «Вечности». Попробуйте заполнить пустой шаблон.'}],
  links:{en:[['The clip on Telegram ↗','https://t.me/volgafilms/7317'],['Survival guide ↗','https://t.me/volgafilms/7364']],ru:[['Клип в Telegram ↗','https://t.me/volgafilms/7317'],['Инструкция по выживанию ↗','https://t.me/volgafilms/7364']]},
  en:{lb:['VOLGA','Two films'],brand:'VOLGA',name:'Two films',t:'Two films, two worlds',
@@ -475,13 +493,13 @@ const CASES=[
  media:{img:'3c1b1bf5a77435ed3e62675a53b89a09'},
  gal:[{img:'878af6f9b697227b67d2c9ba946497de'},{img:'e48eee3376f0f3d5fec750d4e3815b3e'},{img:'464d7c47726cfe22e8081acbb9582387'}],
  links:{en:[['The pitch ideas on air ↗','https://t.me/ROSTICSru/2261']],ru:[['Тендерные идеи в эфире ↗','https://t.me/ROSTICSru/2261']]},
- en:{lb:['Rostic’s','SMM relaunch'],brand:'Rostic’s',name:'SMM relaunch',t:'An obsessive love for chicken',
+ en:{lb:['Rostic’s'],brand:'Rostic’s',name:'SMM relaunch',t:'An obsessive love for chicken',
   ctx:'Rostic’s is Russia’s former KFC restaurants, rebranded in 2023.',
   task:'The brand’s social media was losing to competitors. It needed a bold relaunch of everything.',
   sol:'A crazy, obsessive love for chicken. The brand speaks in the first person: “I love” is a feeling, “we love” is a statement.',
   res:[['Pitch won','The pitch ideas were among the first to go on air'],],
   role:'All the pitch content, tone of voice, and a hand in the big idea.'},
- ru:{lb:['Rostic’s','Перезапуск SMM'],brand:'Rostic’s',name:'Перезапуск SMM',t:'Безумная любовь к курочке',
+ ru:{lb:['Rostic’s'],brand:'Rostic’s',name:'Перезапуск SMM',t:'Безумная любовь к курочке',
   task:'Соцсети проигрывают конкурентам, нужен смелый перезапуск всего SMM.',
   sol:'Безумная, навязчивая любовь к курочке. Бренд говорит от первого лица: «я люблю» — это чувство, «мы любим» — заявление.',
   res:[['Тендер выигран','Тендерные идеи вышли в эфир одними из первых']],
@@ -489,13 +507,13 @@ const CASES=[
 {id:'haval',logo:'ea832d29435bc187eae1504e18a1394e',thumb:'52206ff21f8eb60eed884f50095e2d54',
  media:{tg:1},
  links:{en:[['The interactive post ↗','https://t.me/HavalRussiaOfficial/1990']],ru:[['Интерактив ↗','https://t.me/HavalRussiaOfficial/1990']]},
- en:{lb:['HAVAL','Specs → feelings'],brand:'HAVAL',name:'Pitch and re-pitch',t:'From specs to the feeling of owning one',
+ en:{lb:['HAVAL'],brand:'HAVAL',name:'Pitch and re-pitch',t:'From specs to the feeling of owning one',
   ctx:'HAVAL is Great Wall Motors’ SUV brand, built in Russia’s Tula region.',
   task:'Make HAVAL stand out when every Chinese car looks like equally good value.',
   sol:'Don’t change the brand — bring it to life: from specs to the emotions of ownership. “Driver” content pillars and a test drive around Tula.',
   res:[['Client kept','Pitch won. When a re-pitch loomed, I was brought in as trend strategist — the client stayed and signed for the remaining 9 months']],
   role:'Content pillars for the pitch, then led a creator: trends, special formats, interactive posts. Try the post: flip the car on top and the road below.'},
- ru:{lb:['HAVAL','ТТХ → эмоции'],brand:'HAVAL',name:'Тендер и перетендер',t:'От характеристик — к эмоциям владения',
+ ru:{lb:['HAVAL'],brand:'HAVAL',name:'Тендер и перетендер',t:'От характеристик — к эмоциям владения',
   task:'Выделить HAVAL, когда все китайские авто кажутся одинаково выгодными.',
   sol:'Не менять бренд, а оживить: от характеристик — к эмоциям владения. Рубрики-«драйверы» и тест-драйв по Туле.',
   res:[['Клиента сохранили','Тендер выигран. При угрозе перетендера меня подключили трендвотчером — клиент остался и подписал договор на оставшиеся 9 месяцев']],
@@ -549,6 +567,7 @@ en:{search:'Search',nothing:'Nothing found',work:'Work',about:'About',contact:'C
  days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
  fbq:'Client: “Love it! Can you make the logo bigger?”',fbq2:'Client: “Perfect. Now make it pop.”',fbq3:'Client: “Let’s go back to the first version.”',bigger:'Make it bigger',pop:'Make it pop',defend:'Defend the idea',defended:'Idea defended. The logo stays the size it was.',
  empty:'Empty Trash',emptied:'Can’t. Ideas don’t get deleted — they wait for the right brief.',items:'items',
+ pdf:'Portfolio.pdf',pdfl:'Portfolio — open',cvf:'CV',cvl:'CV — open',cvt:'Sasha Seryagin — CV',dl:'Download',
  junk:[['Nah, too complicated.docx','24 KB'],['Nah, too expensive.xlsx','18 KB'],['Nah, no time.key','36 MB'],['Nah, they won’t get it.pptx','12 MB']]},
 ru:{search:'Поиск',nothing:'Ничего не нашлось',work:'Работы',about:'Обо мне',contact:'Контакты',allwork:'Все работы',aboutme:'Обо мне',cv:'Резюме',lead:'Как я веду команду',notes:'Заметки',mail:'Почта',tg:'Telegram',fb:'Фидбек клиента',trash:'Корзина',close:'Закрыть',
  task:'Задача',sol:'Решение',role:'Моя роль.',copy:'Копировать',copied:'Адрес скопирован',mailapp:'Открыть в почте',to:'Кому',subj:'Тема',
@@ -559,6 +578,7 @@ ru:{search:'Поиск',nothing:'Ничего не нашлось',work:'Раб�
  days:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],mons:['янв.','февр.','мар.','апр.','мая','июн.','июл.','авг.','сент.','окт.','нояб.','дек.'],
  fbq:'Клиент: «Супер! А можно логотип побольше?»',fbq2:'Клиент: «Идеально. Теперь пусть он „выстрелит“».',fbq3:'Клиент: «Давайте вернёмся к первой версии».',bigger:'Сделать больше',pop:'Пусть выстрелит',defend:'Отстоять идею',defended:'Идея отстояна. Логотип остаётся прежнего размера.',
  empty:'Очистить корзину',emptied:'Не получится. Идеи не удаляются — они ждут подходящего брифа.',items:'объектов',
+ pdf:'Портфолио.pdf',pdfl:'Портфолио — открыть',cvf:'Резюме',cvl:'Резюме — открыть',cvt:'Саша Серягин — резюме',dl:'Скачать',
  junk:[['Не, слишком сложно.docx','24 КБ'],['Не, слишком дорого.xlsx','18 КБ'],['Не, не успеем.key','36 МБ'],['Не, не поймут.pptx','12 МБ']]}};
 
 const NOTES={
@@ -680,8 +700,8 @@ $$('.mb').forEach(b=>{b.addEventListener('click',e=>{e.stopPropagation();showMen
 
 /* ---------- desktop icons ---------- */
 const POS={};
-function thumbHTML(x){return x.kind==='case'?`<span class="th"><img class="lg" src="${LG[x.id]}" alt="" draggable="false"></span>`:`<span class="th">${folderSVG(x.id)}</span>`}
-function iconHTML(x,inFinder){return `<button class="ico" data-id="${x.id}" ${inFinder?`data-open="${x.id}"`:''} aria-label="${esc(x[L].lb.join(' — '))}">${thumbHTML(x)}<span class="lb">${esc(x[L].lb[0])}<small>${esc(x[L].lb[1])}</small></span></button>`}
+function thumbHTML(x){return x.kind==='case'?`<span class="th"><img class="lg" src="${LG[x.id]}" alt="" draggable="false"></span>`:`<span class="th"><img class="fsvg fimg" src="m/fd-${x.id}.png" alt="" draggable="false"></span>`}
+function iconHTML(x,inFinder){return `<button class="ico" data-id="${x.id}" ${inFinder?`data-open="${x.id}"`:''} aria-label="${esc(x[L].lb.join(' — '))}">${thumbHTML(x)}<span class="lb">${esc(x[L].lb[0])}${x[L].lb[1]?`<small>${esc(x[L].lb[1])}</small>`:''}</span></button>`}
 function buildDesk(){const d=$('#desk');d.innerHTML=ALL.map(x=>iconHTML(x)).join('');layout();
  $$('.ico',d).forEach(el=>{const id=el.dataset.id;
   let st=null;
@@ -693,7 +713,7 @@ function buildDesk(){const d=$('#desk');d.innerHTML=ALL.map(x=>iconHTML(x)).join
 function select(el){$$('#desk .ico').forEach(i=>i.classList.toggle('sel',i===el))}
 /* hand-placed scatter (centre of icon, % of free area), nudged apart at any size */
 const SCAT={wide:{skid:[15,22],bizzy:[67,11],volga:[87,34],rostics:[33,52],haval:[58,63],concepts:[7,56],ideas:[22,84],mechanics:[81,76],more:[93,8]},
- phone:{skid:[16,30],bizzy:[83,30],volga:[48,44],rostics:[17,57],haval:[81,53],more:[46,65],concepts:[16,81],ideas:[79,74],mechanics:[50,86],trash:[86,92]}};
+ phone:{skid:[16,24],bizzy:[83,26],volga:[50,36],rostics:[18,48],haval:[82,46],more:[50,58],concepts:[17,71],ideas:[83,69],mechanics:[50,80],pdf:[20,100],cvd:[50,100],trash:[82,100]}};
 const JIT={};for(const k of [...Object.keys(SCAT.phone),'skid'])JIT[k]=[Math.random()*20-10,Math.random()*20-10];
 function scatter(map,ids,A,W,H,fixed=[]){const G=8,b={x:LX*geo.s+geo.ox,y:LY*geo.s+geo.oy,r:LR*geo.s+18};
  const P=ids.map(id=>({id,x:A.x+A.w*map[id][0]/100-W/2+JIT[id][0],y:A.y+A.h*map[id][1]/100-H/2+JIT[id][1]}));
@@ -718,15 +738,24 @@ $('#desk').addEventListener('pointerdown',e=>{if(e.target.id==='desk')select(nul
 
 /* ---------- widget, dock, home ---------- */
 const ICO={work:'m/ic-work.png',notes:'m/ic-notes.png',tg:'m/ic-tg.png',mail:'m/ic-mail.png',trash:'m/ic-trash.png'};
-const DOCK=[['work','work'],['notes','about'],['tg',null],['mail','mail'],['|'],['trash','trash']];
-function dockHTML(mob){const sv=k=>`<img src="${ICO[k]}" alt="" draggable="false">`;return DOCK.filter(d=>!mob||['work','notes','tg','mail'].includes(d[0])).map(([k,o])=>{if(k==='|')return '<span class="sep" aria-hidden="true"></span>';
+const DOCK=[['work','work'],['notes','about'],['tg',null],['mail','mail'],['|'],['pdf',null],['cvd',null],['|'],['trash','trash']];
+const PDFURL=()=>`files/Sasha-Seryagin-Portfolio-${L==='ru'?'RU':'EN'}.pdf`,PDFICO=()=>'m/ic-pdf.png',CVURL=()=>`files/Sasha-Seryagin-CV-${L==='ru'?'RU':'EN'}.pdf`;
+const DOCS={pdf:{url:PDFURL,ico:'m/ic-pdf.png',tip:'pdf',aria:'pdfl',title:'pdf',n:13,pre:'deck',pw:1600,ph:900,size:{en:'4.5 MB',ru:'4,6 МБ'},dl:'Sasha-Seryagin-Portfolio.pdf',w:1120,h:800},
+ cvd:{url:CVURL,ico:'m/ic-cv.png',tip:'cvf',aria:'cvl',title:'cvt',n:2,pre:'cv',pw:1240,ph:1754,size:{en:'0.2 MB',ru:'0,3 МБ'},dl:'Sasha-Seryagin-CV.pdf',w:840,h:900}};
+const DLSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v8.4M4.6 7l3.4 3.4L11.4 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.4 10.6v1.6a2 2 0 0 0 2 2h7.2a2 2 0 0 0 2-2v-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+function docHTML(k){const D=DOCS[k],lg=L==='ru'?'ru':'en',n=D.n;
+ const cnt=L==='ru'?`${n} ${ruPl(n,['страница','страницы','страниц'])}`:`${n} pages`;
+ const pages=Array.from({length:n},(_,i)=>`<img src="pv/${D.pre}-${lg}-${D.pre==='deck'?String(i+1).padStart(2,'0'):i+1}.webp" width="${D.pw}" height="${D.ph}" alt="${esc(t(D.title))} — ${i+1}" loading="${i<2?'eager':'lazy'}" decoding="async">`).join('');
+ return `<div class="pv pv-${D.pre}"><div class="pvbar"><span class="pvn">${cnt}</span><a class="pvdl" href="${D.url()}" download="${D.dl}" target="_blank" rel="noopener">${DLSVG}<span>${esc(t('dl'))}</span><small>PDF · ${D.size[lg]}</small></a></div><div class="pvp">${pages}</div></div>`}
+function dockHTML(mob){const sv=k=>`<img src="${DOCS[k]?DOCS[k].ico:ICO[k]}" alt="" draggable="false">`;return DOCK.filter(d=>!mob||['work','notes','tg','mail'].includes(d[0])).map(([k,o])=>{if(k==='|')return '<span class="sep" aria-hidden="true"></span>';
  const lab=k==='work'?t('allwork'):k==='notes'?t('notes'):t(k);
+ if(DOCS[k]){const D=DOCS[k];return `<button class="dk doc" data-open="${k}" data-k="${k}" aria-label="${esc(t(D.aria))}">${sv(k)}<span class="tip">${esc(t(D.tip))}</span></button>`}
  return k==='tg'?`<a class="dk" href="${TGURL}" target="_blank" rel="noopener" aria-label="Telegram @sashax2">${sv('tg')}<span class="tip">Telegram · @sashax2</span></a>`:`<button class="dk" data-open="${o}" data-k="${k==='notes'?'notes':o}" aria-label="${esc(lab)}">${sv(k)}<span class="tip">${esc(lab)}</span></button>`}).join('')}
-function homeHTML(){return ALL.map(x=>`<button class="app" data-open="${x.id}" data-k="${x.id}"><span class="ai ${x.kind==='folder'?'fl':''}">${x.kind==='case'?`<img src="${LG[x.id]}" alt="">`:x.items.slice(0,4).map(it=>`<img src="${U(it.img)}" alt="">`).join('')}</span><span>${esc(x[L].lb[0])}</span></button>`).join('')+`<button class="app" data-open="trash" data-k="trash"><span class="ai tr"><img src="${ICO.trash}" alt=""></span><span>${t('trash')}</span></button>`}
+function homeHTML(){return ALL.map(x=>`<button class="app" data-open="${x.id}" data-k="${x.id}"><span class="ai ${x.kind==='folder'?'fl':''}">${x.kind==='case'?`<img src="${LG[x.id]}" alt="">`:x.items.slice(0,4).map(it=>`<img src="${U(it.img)}" alt="">`).join('')}</span><span>${esc(x[L].lb[0])}</span></button>`).join('')+['pdf','cvd'].map(k=>{const D=DOCS[k];return `<button class="app" data-open="${k}" data-k="${k}" aria-label="${esc(t(D.aria))}"><span class="ai tr pd"><img src="${D.ico}" alt=""></span><span>${esc(t(D.tip))}</span></button>`}).join('')+`<button class="app" data-open="trash" data-k="trash"><span class="ai tr"><img src="${ICO.trash}" alt=""></span><span>${t('trash')}</span></button>`}
 function markRun(){$$('.dk[data-k]').forEach(d=>d.classList.toggle('run',!!W[d.dataset.k]))}
 
 /* ---------- window contents ---------- */
-const media=(m,alt,cls='')=>m.post?tgPost(m.post):m.tg?tgPost('haval'):m.url&&m.play?`<a class="playl" href="${m.url}" target="_blank" rel="noopener"><img class="${cls}" src="${U(m.img)}" alt="${esc(alt)}" loading="lazy"><span>${esc(m.play[L])} ↗</span></a>`:m.video?`<video class="${cls}" src="${U(m.video)}" poster="${U(m.poster||m.img)}" controls playsinline preload="none" aria-label="${esc(alt)}"></video>`:`<img class="${cls}" src="${U(m.img)}" alt="${esc(alt)}" loading="lazy">`;
+const media=(m,alt,cls='')=>m.post?tgPost(m.post):m.tg?tgPost('haval'):m.url&&m.play?`<a class="playl" href="${m.url}" target="_blank" rel="noopener"><img class="${cls}" src="${U(m.img)}" alt="${esc(alt)}" loading="lazy"><span>${esc(m.play[L])} ↗</span></a>`:m.video?`<video class="${cls}" src="${L==='en'&&m.vEN?m.vEN:(m.vRU||U(m.video))}" poster="${L==='en'&&m.pEN?m.pEN:U(m.poster||m.img)}" controls playsinline preload="none" aria-label="${esc(alt)}"></video>`:`<img class="${cls}" src="${U(m.img)}" alt="${esc(alt)}" loading="lazy">`;
 /* Telegram posts, rebuilt: swipeable halves, GIFs, emoji buttons, tappable reactions, a working comment */
 const ECL='<i class="ecl" aria-label="эклер"></i>',ECL2='<i class="ecl v" aria-hidden="true"></i>';
 const CARSVG='<svg class="mqcar" viewBox="0 0 120 44" aria-hidden="true"><path d="M8 30c0-4 3-6 8-7l18-3 14-10c3-2 7-3 11-3h20c5 0 9 2 12 5l8 8c7 1 13 3 13 9v6H8z" fill="currentColor"/><circle cx="32" cy="36" r="8" fill="#14171b" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="36" r="8" fill="#14171b" stroke="currentColor" stroke-width="3"/><path d="M52 14h16v9H44zM72 14h12l8 9H72z" fill="#14171b" opacity=".55"/></svg>';
@@ -837,6 +866,7 @@ function spec(k){const c=BY[k];
  if(k==='mail')return {title:t('newmsg'),w:580,h:440,html:mailHTML()};
  if(k==='error')return {title:t('fb'),w:400,h:420,html:fbHTML()};
  if(k==='trash')return {title:t('trash'),w:500,h:292,html:trashHTML()};
+ if(DOCS[k])return {title:t(DOCS[k].title),w:DOCS[k].w,h:DOCS[k].h,html:docHTML(k)};
  return {title:t('allwork'),w:620,h:430,html:workHTML()}}
 function fill(w,k){const s=spec(k);$('.wt',w).textContent=s.title;w.setAttribute('aria-label',s.title);$('.mx',w).textContent=t('close');
  $('.wb',w).innerHTML=k==='notes'?notesHTML(w.dataset.tab||'about'):s.html;
@@ -943,7 +973,7 @@ wallRes();placeLamp();setLang(L);root.style.setProperty('--oval',`url(${U(OVAL)}
 addEventListener('resize',()=>{clearTimeout(window.__r);window.__r=setTimeout(onResize,120)});
 setInterval(clock,15000);
 setTimeout(()=>{if(!lit)flash(2)},600);
-function route(){const h=location.hash.slice(1);if(h==='work')openLP();else if(h&&(BY[h]||TABS.includes(h)||['mail','trash'].includes(h)))openWin(h)}
+function route(){const h=location.hash.slice(1);if(h==='work')openLP();else if(h&&(BY[h]||TABS.includes(h)||['mail','trash','pdf','cvd'].includes(h)))openWin(h)}
 route();addEventListener('hashchange',route);
 }
 </script>
