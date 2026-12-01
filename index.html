@@ -125,7 +125,8 @@ a.dk,a.app{color:inherit;text-decoration:none}
 .wb{flex:1;overflow:auto;container-type:inline-size;overscroll-behavior:contain}
 .cs{padding:24px 28px 32px;display:grid;gap:22px}
 .chd{display:grid;gap:22px}
-@container (min-width:740px){.chd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}}
+@container (min-width:740px){.chd{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.cs{width:100%;max-width:1120px;margin:0 auto}.tsr dd{max-width:64ch}}
 .media img,.media video{display:block;width:100%;max-height:70vh;object-fit:contain;border-radius:12px;background:#000}
 .media>img{width:auto;max-width:100%;height:auto;margin:0 auto;background:none}
 .kick{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -152,14 +153,14 @@ a.dk,a.app{color:inherit;text-decoration:none}
 .links{display:flex;gap:8px;flex-wrap:wrap}
 .lnk{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:8px 14px;border-radius:10px;background:var(--card);box-shadow:inset 0 0 0 1px var(--line);text-decoration:none;font-weight:600;font-size:14px}
 .lnk:hover{box-shadow:inset 0 0 0 1.5px var(--acc)}
-.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
 .gal img,.gal video{display:block;width:100%;border-radius:10px;background:#000}
 .gal figure{margin:0}.gal figcaption{font-size:12.5px;color:var(--mute);margin-top:6px}
 .press{display:grid;gap:8px;padding:18px 20px;border-radius:12px;background:#f4f1ea;color:#16131a;text-decoration:none}
 .press small{font-weight:800;letter-spacing:.02em;font-size:13px}
 .press q{font:700 18px/1.3 Georgia,'Times New Roman',serif;quotes:none}
 .press span{font-size:13.5px;font-weight:600;color:#6e4eb3}
-.fd{padding:24px 28px 32px}
+.fd{padding:24px 28px 32px;max-width:1240px;margin:0 auto}
 .fd h2{font:800 clamp(28px,4.6cqi,40px)/1.05 var(--disp);margin:0 0 8px;letter-spacing:-.015em;text-wrap:balance}
 .lede{color:var(--accT);margin:2px 0 22px;font:700 clamp(19px,2.9cqi,25px)/1.25 var(--disp);max-width:46ch;text-wrap:balance}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
@@ -174,6 +175,7 @@ a.dk,a.app{color:inherit;text-decoration:none}
 .card p{margin:0;font-size:14.5px}
 .k{justify-self:start;margin-top:6px;padding:5px 11px;border-radius:999px;background:var(--acc);color:var(--yel);font-weight:700;font-size:13.5px}
 .note{margin:18px 0 0;font-size:13.5px;color:var(--mute);max-width:70ch}
+.trn{margin:0;font-size:12px;color:var(--mute);opacity:.8}.fd .trn{margin-top:22px}
 .nt{display:grid;grid-template-columns:210px minmax(0,1fr);min-height:100%}
 .nt nav{background:var(--side);border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;gap:3px}
 .nt nav button{text-align:left;padding:8px 12px;border-radius:8px;font-weight:600;font-size:13.5px;min-height:44px}
@@ -207,6 +209,22 @@ a.dk,a.app{color:inherit;text-decoration:none}
 .steps span{padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18);font-size:13.5px;line-height:1.2;color:#fff}
 .steps i{font-style:normal;color:var(--yel);font-weight:700}
 .ml{display:flex;flex-direction:column;min-height:100%}
+.tgx{display:flex;flex-direction:column;min-height:100%;background:var(--win)}
+.tgx-hd{display:flex;flex-direction:column;align-items:center;gap:2px;padding:26px 20px 20px;background:linear-gradient(160deg,#5fb6ea,#2a8fd6 60%,#2576c9);color:#fff;text-align:center}
+.tgx-av{width:96px;height:96px;border-radius:50%;object-fit:cover;margin-bottom:10px;box-shadow:0 0 0 3px rgba(255,255,255,.35),0 8px 22px rgba(10,40,90,.3)}
+.tgx-hd b{font-size:19px;font-weight:700;letter-spacing:-.01em}.tgx-hd span{font-size:13.5px;opacity:.85}
+.tgx-chat{padding:16px 16px 14px;background:linear-gradient(135deg,#1d2b38,#22303a 50%,#1a2630);position:relative}
+.tgx-b{position:relative;max-width:86%;padding:8px 12px 6px;border-radius:14px 14px 14px 4px;background:#2b3a48;color:#f2f5f8;box-shadow:0 1px 1px rgba(0,0,0,.12);animation:tgxin .5s .25s both cubic-bezier(.2,.9,.3,1.2)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .tgx-chat{background:linear-gradient(135deg,#cfe3c6,#e9e7b9 45%,#bfdcd2)}:root:not([data-theme=dark]) .tgx-b{background:#fff;color:#111}}
+@media (prefers-reduced-motion:reduce){.tgx-b{animation:none}}
+.tgx-b p{margin:0;font-size:14.5px;line-height:1.4}.tgx-b time{display:block;text-align:right;font-size:11.5px;color:#8a94a0;margin-top:2px}
+@keyframes tgxin{from{opacity:0;transform:translateY(8px) scale(.96)}}
+.tgx-inf{padding:6px 18px}
+.tgx-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.tgx-row:last-child{border-bottom:0}
+.tgx-row>div{flex:1;min-width:0}.tgx-row b{display:block;font-size:14.5px;font-weight:500}.tgx-row small{display:block;font-size:12.5px;color:var(--mute);margin-top:1px}
+.tgx-go{display:flex;align-items:center;justify-content:center;gap:8px;margin:auto 18px 18px;min-height:48px;border-radius:12px;background:#2a9ae0;color:#fff;font-weight:600;font-size:15px;text-decoration:none;box-shadow:0 6px 18px rgba(42,154,224,.35);transition:filter .15s,transform .15s}
+.tgx-go:hover{filter:brightness(1.07)}.tgx-go:active{transform:scale(.98)}
+
 .ml .f{display:flex;align-items:center;gap:10px;padding:10px 18px;border-bottom:1px solid var(--line);font-size:14.5px;flex-wrap:wrap}
 .ml .f>span:first-child{color:var(--mute);width:64px}
 .ml textarea{flex:1;min-height:170px;border:0;resize:none;padding:16px 18px;background:transparent;color:var(--ink);font:16px/1.5 var(--ui)}
@@ -437,7 +455,8 @@ body.lpo #dock{z-index:1600}
 {
 /* asset map: deck ids → urls in this artifact (filled after copying) */
 const AM={"ecl1":"m/ecl-1.jpg","skidwf":"m/skid-wf.jpg","skidsky":"m/skid-sky.jpg","07683636dbac9ba4abf82828af273d2d":"m/07683636.jpg","0e6fca98437683db7770f47ff9d0470f":"m/0e6fca98.png","111d6b760c994dd0fee6613622bd954b":"m/111d6b76.jpg","165f3bf38b4def46064eb6542fd36a31":"m/165f3bf3.png","18613108c5efce53702d3f3aa7c805ef":"m/18613108.mp4","2d3511bf0cd26e3f2e76a9cdc67b60a2":"m/2d3511bf.jpg","2e53e0228a2eea14d620b8b9998954c2":"m/2e53e022.webp","3386bcca4c31a3a1f47a8582d87e53f2":"m/3386bcca.jpg","348b48ba456c251f3c9e1373d4f9b3bc":"m/348b48ba.jpg","3987b94613e7ff1e38f38b1f58b1460f":"m/3987b946.jpg","3c1b1bf5a77435ed3e62675a53b89a09":"m/3c1b1bf5.jpg","43960ab4b87c3822c69ae3eec285bcfd":"m/43960ab4.png","464d7c47726cfe22e8081acbb9582387":"m/464d7c47.jpg","5148d9ef298331937e60220109691d96":"m/5148d9ef.png","52206ff21f8eb60eed884f50095e2d54":"m/52206ff2.jpg","548a0930d3109bf454f7750dbba99e16":"m/548a0930.jpg","623bd7f375e133e1ba63df8706156a7a":"m/623bd7f3.jpg","63a39aedf592ed04eab7028414446b8f":"m/63a39aed.png","6b7f9f166c4f296b33927dc41b123757":"m/6b7f9f16.mp4","6dcf853ab005107441fad7300c2aa229":"m/6dcf853a.jpg","74ea745dd0410c810548368e5c5134ec":"m/74ea745d.png","7b90ee04aa26db80607710b8a9ef3f17":"m/7b90ee04.jpg","7bbf1dc6488c3411645fd294f2393af5":"m/7bbf1dc6.jpg","7c34f023379b19e4f1ec5c401e006baa":"m/7c34f023.png","7ed2b900070d6c24583b5318b526eb5c":"m/7ed2b900.png","878af6f9b697227b67d2c9ba946497de":"m/878af6f9.jpg","97e806da0e8a6393073068a1fde50c2e":"m/97e806da.jpg","989af3ae62fa034d726e7efc4d06deba":"m/989af3ae.png","a1bc9e20d81291c3f31bf84d3be51955":"m/a1bc9e20.png","a9e9ce823a32fe310400ea3604dcf5a3":"m/a9e9ce82.png","aecc805244e24e67ed5d379a33023043":"m/aecc8052.jpg","aeeffc86d85f3db6f8e1f907351c4f4f":"m/aeeffc86.png","b4ee3635d9af4c15450f7e6cc9b11596":"m/b4ee3635.png","b9118f409b5de0ad57303bcd783041dd":"m/b9118f40.png","c41af2b8539a32d858f3dfe34fd33c26":"m/c41af2b8.png","c57e53db8678ce8d88044fe6e3094041":"m/c57e53db.jpg","c696c45cfb80008b4c84f6ade49818a9":"m/c696c45c.png","c873ea582bad5e425125ee2057eb5536":"m/c873ea58.png","cc086109a26299bc8c83e05e2d639654":"m/cc086109.mp4","cde7ad56423638e6e98365ba880ba383":"m/cde7ad56.png","d44c0b39dda3eaeba819684c444d6ba7":"m/d44c0b39.jpg","e2b275926df974bc28a228674e22108e":"m/e2b27592.jpg","e48eee3376f0f3d5fec750d4e3815b3e":"m/e48eee33.jpg","e6e24172d37b79ec4eea24d429c7d254":"m/e6e24172.jpg","e8f3c707e2ec8aee2a3d6a823a241f23":"m/e8f3c707.jpg","e9dcb43b09752dd7f4790d598ca3f358":"m/e9dcb43b.jpg","ea832d29435bc187eae1504e18a1394e":"m/ea832d29.png","ec0df64a6a9bb50ce6cdc3c154409f33":"m/ec0df64a.jpg","fbb2b735503a0be52de894f4d3a1b87d":"m/fbb2b735.mp4","fce01093df82048e4545409b2b0ad9e8":"m/fce01093.jpg"};
-const U=id=>AM[id]||('/_blob/'+id);
+const ENI={"skidwf":"m/skid-wf-en.jpg","aecc805244e24e67ed5d379a33023043":"m/aecc8052-en.jpg","e2b275926df974bc28a228674e22108e":"m/e2b27592-en.jpg","548a0930d3109bf454f7750dbba99e16":"m/548a0930-en.jpg","97e806da0e8a6393073068a1fde50c2e":"m/97e806da-en.jpg","d44c0b39dda3eaeba819684c444d6ba7":"m/d44c0b39-en.jpg","ec0df64a6a9bb50ce6cdc3c154409f33":"m/ec0df64a-en.jpg","348b48ba456c251f3c9e1373d4f9b3bc":"m/348b48ba-en.jpg","464d7c47726cfe22e8081acbb9582387":"m/464d7c47-en.jpg","52206ff21f8eb60eed884f50095e2d54":"m/52206ff2-en.jpg","623bd7f375e133e1ba63df8706156a7a":"m/623bd7f3-en.jpg","6dcf853ab005107441fad7300c2aa229":"m/6dcf853a-en.jpg","e8f3c707e2ec8aee2a3d6a823a241f23":"m/sh-trailer-en.jpg"};
+const U=id=>{let e=false;try{e=L==='en'}catch(_){}return (e&&ENI[id])||AM[id]||('/_blob/'+id)};
 const LG={skid:'m/lg-mvideo.png',bizzy:'m/lg-beeline.png',volga:'m/lg-volga.png',rostics:'m/lg-rostics.png',haval:'m/lg-haval.png'};
 const OVAL='a9e9ce823a32fe310400ea3604dcf5a3',OVAL2='43960ab4b87c3822c69ae3eec285bcfd';
 const IG='aecc805244e24e67ed5d379a33023043';
@@ -489,9 +508,9 @@ const CASES=[
   sol:'Два фильма — два мира. Для «Вечности» — разборы героев с психологом, для «Сайлент Хилла» — аналоговый хоррор: инструкция по выживанию и клип-трейлер в стиле «Кино на ТНТ».',
   res:[['×10–20','реакций к среднему, 2 316 — на клипе']],
   role:'Стратегия, этапы кампании, концепция и рубрикатор.'}},
-{id:'rostics',logo:'74ea745dd0410c810548368e5c5134ec',thumb:'3c1b1bf5a77435ed3e62675a53b89a09',
- media:{img:'3c1b1bf5a77435ed3e62675a53b89a09'},
- gal:[{img:'878af6f9b697227b67d2c9ba946497de'},{img:'e48eee3376f0f3d5fec750d4e3815b3e'},{img:'464d7c47726cfe22e8081acbb9582387'}],
+{id:'rostics',logo:'74ea745dd0410c810548368e5c5134ec',thumb:'464d7c47726cfe22e8081acbb9582387',
+ media:{img:'464d7c47726cfe22e8081acbb9582387'},
+ gal:[{img:'878af6f9b697227b67d2c9ba946497de'},{img:'e48eee3376f0f3d5fec750d4e3815b3e'},{img:'3c1b1bf5a77435ed3e62675a53b89a09'}],
  links:{en:[['The pitch ideas on air ↗','https://t.me/ROSTICSru/2261']],ru:[['Тендерные идеи в эфире ↗','https://t.me/ROSTICSru/2261']]},
  en:{lb:['Rostic’s'],brand:'Rostic’s',name:'SMM relaunch',t:'An obsessive love for chicken',
   ctx:'Rostic’s is Russia’s former KFC restaurants, rebranded in 2023.',
@@ -561,7 +580,7 @@ const T={
 en:{search:'Search',nothing:'Nothing found',work:'Work',about:'About',contact:'Contact',allwork:'All work',aboutme:'About me',cv:'CV',lead:'How I lead the team',notes:'Notes',mail:'Mail',tg:'Telegram',fb:'Client feedback',trash:'Trash',close:'Close',
  task:'Task',sol:'Solution',role:'My role.',copy:'Copy',copied:'Email copied',mailapp:'Open in mail app',to:'To',subj:'Subject',
  subjText:'Let’s make something people want to share',ph:'Hi Sasha! We have a brief…',newmsg:'New message',
- name:'Sasha Seryagin',ro:'Senior Creative · Almaty',tag:'Bold ideas that serve the brand.',
+ name:'Sasha Seryagin',tgseen:'last seen recently',tgmsg:'Hi! Got a brief, an idea or a job? Drop me a line 👋',tgun:'Username',tgbio:'Bio',tgwrite:'Message me on Telegram',tgcopied:'Username copied',ro:'Senior Creative · Almaty',tag:'Bold ideas that serve the brand.',
  intro:'Since 2020 I’ve been coming up with big ideas for major brands — and turning new platform mechanics into ideas before competitors do.',
  see:'See the work',write:'Write to me',hint:'Click the bulb',lampOn:'Turn the idea on',lampOff:'Turn the idea off',aboutthis:'About this Sasha',
  days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
@@ -572,7 +591,7 @@ en:{search:'Search',nothing:'Nothing found',work:'Work',about:'About',contact:'C
 ru:{search:'Поиск',nothing:'Ничего не нашлось',work:'Работы',about:'Обо мне',contact:'Контакты',allwork:'Все работы',aboutme:'Обо мне',cv:'Резюме',lead:'Как я веду команду',notes:'Заметки',mail:'Почта',tg:'Telegram',fb:'Фидбек клиента',trash:'Корзина',close:'Закрыть',
  task:'Задача',sol:'Решение',role:'Моя роль.',copy:'Копировать',copied:'Адрес скопирован',mailapp:'Открыть в почте',to:'Кому',subj:'Тема',
  subjText:'Давайте придумаем то, чем захотят делиться',ph:'Саша, привет! У нас есть бриф…',newmsg:'Новое сообщение',
- name:'Саша Серягин',ro:'Senior Creative · Алматы',tag:'Смелые идеи в целях бренда.',
+ name:'Саша Серягин',tgseen:'был недавно',tgmsg:'Привет! Есть бриф, идея или вакансия? Пишите 👋',tgun:'Имя пользователя',tgbio:'О себе',tgwrite:'Написать в Telegram',tgcopied:'Ник скопирован',ro:'Senior Creative · Алматы',tag:'Смелые идеи в целях бренда.',
  intro:'С 2020 года придумываю большие идеи для крупных брендов. Моя фишка — превращаю новые механики платформ в идеи раньше конкурентов.',
  see:'Смотреть работы',write:'Написать мне',hint:'Нажми на лампочку',lampOn:'Включить идею',lampOff:'Выключить идею',aboutthis:'Об этом Саше',
  days:['Вс','Пн','Вт','Ср','Чт','Пт','Сб'],mons:['янв.','февр.','мар.','апр.','мая','июн.','июл.','авг.','сент.','окт.','нояб.','дек.'],
@@ -690,7 +709,7 @@ function menuHTML(k){
  if(k==='sys')return `<button data-open="about">${t('aboutthis')}</button><button data-act="lamp">${lit?t('lampOff'):t('lampOn')}</button><hr><button data-open="trash">${t('trash')}</button>`;
  if(k==='work')return ALL.map(x=>`<button data-open="${x.id}">${esc(x[L].lb[0])}<small>${esc(x[L].lb[1])}</small></button>`).join('')+`<hr><button data-open="work">${t('allwork')}</button>`;
  if(k==='about')return `<button data-open="about">${t('aboutme')}</button><button data-open="cv">${t('cv')}</button><button data-open="team">${t('lead')}</button>`;
- return `<button data-open="mail">${t('mail')}<small>${EMAIL}</small></button><a href="${TGURL}" target="_blank" rel="noopener">${t('tg')}<small>@sashax2</small></a><hr><button data-act="copy">${t('copy')} ${EMAIL}</button>`}
+ return `<button data-open="mail">${t('mail')}<small>${EMAIL}</small></button><button data-open="tg">${t('tg')}<small>@sashax2</small></button><hr><button data-act="copy">${t('copy')} ${EMAIL}</button>`}
 let openMenu=null;
 function showMenu(btn){const m=$('#menu');$$('.mb').forEach(b=>b.classList.remove('on'));
  if(!btn){m.classList.remove('on');openMenu=null;return}
@@ -740,7 +759,7 @@ $('#desk').addEventListener('pointerdown',e=>{if(e.target.id==='desk')select(nul
 const ICO={work:'m/ic-work.png',notes:'m/ic-notes.png',tg:'m/ic-tg.png',mail:'m/ic-mail.png',trash:'m/ic-trash.png'};
 const DOCK=[['work','work'],['notes','about'],['tg',null],['mail','mail'],['|'],['pdf',null],['cvd',null],['|'],['trash','trash']];
 const PDFURL=()=>`files/Sasha-Seryagin-Portfolio-${L==='ru'?'RU':'EN'}.pdf`,PDFICO=()=>'m/ic-pdf.png',CVURL=()=>`files/Sasha-Seryagin-CV-${L==='ru'?'RU':'EN'}.pdf`;
-const DOCS={pdf:{url:PDFURL,ico:'m/ic-pdf.png',tip:'pdf',aria:'pdfl',title:'pdf',n:13,pre:'deck',pw:1600,ph:900,size:{en:'4.5 MB',ru:'4,6 МБ'},dl:'Sasha-Seryagin-Portfolio.pdf',w:1120,h:800},
+const DOCS={pdf:{url:PDFURL,ico:'m/ic-pdf.png',tip:'pdf',aria:'pdfl',title:'pdf',n:13,pre:'deck',pw:1600,ph:900,size:{en:'4.6 MB',ru:'4,6 МБ'},dl:'Sasha-Seryagin-Portfolio.pdf',w:1120,h:800},
  cvd:{url:CVURL,ico:'m/ic-cv.png',tip:'cvf',aria:'cvl',title:'cvt',n:2,pre:'cv',pw:1240,ph:1754,size:{en:'0.2 MB',ru:'0,3 МБ'},dl:'Sasha-Seryagin-CV.pdf',w:840,h:900}};
 const DLSVG='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.8v8.4M4.6 7l3.4 3.4L11.4 7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M2.4 10.6v1.6a2 2 0 0 0 2 2h7.2a2 2 0 0 0 2-2v-1.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
 function docHTML(k){const D=DOCS[k],lg=L==='ru'?'ru':'en',n=D.n;
@@ -750,7 +769,7 @@ function docHTML(k){const D=DOCS[k],lg=L==='ru'?'ru':'en',n=D.n;
 function dockHTML(mob){const sv=k=>`<img src="${DOCS[k]?DOCS[k].ico:ICO[k]}" alt="" draggable="false">`;return DOCK.filter(d=>!mob||['work','notes','tg','mail'].includes(d[0])).map(([k,o])=>{if(k==='|')return '<span class="sep" aria-hidden="true"></span>';
  const lab=k==='work'?t('allwork'):k==='notes'?t('notes'):t(k);
  if(DOCS[k]){const D=DOCS[k];return `<button class="dk doc" data-open="${k}" data-k="${k}" aria-label="${esc(t(D.aria))}">${sv(k)}<span class="tip">${esc(t(D.tip))}</span></button>`}
- return k==='tg'?`<a class="dk" href="${TGURL}" target="_blank" rel="noopener" aria-label="Telegram @sashax2">${sv('tg')}<span class="tip">Telegram · @sashax2</span></a>`:`<button class="dk" data-open="${o}" data-k="${k==='notes'?'notes':o}" aria-label="${esc(lab)}">${sv(k)}<span class="tip">${esc(lab)}</span></button>`}).join('')}
+ return k==='tg'?`<button class="dk" data-open="tg" data-k="tg" aria-label="Telegram @sashax2">${sv('tg')}<span class="tip">Telegram · @sashax2</span></button>`:`<button class="dk" data-open="${o}" data-k="${k==='notes'?'notes':o}" aria-label="${esc(lab)}">${sv(k)}<span class="tip">${esc(lab)}</span></button>`}).join('')}
 function homeHTML(){return ALL.map(x=>`<button class="app" data-open="${x.id}" data-k="${x.id}"><span class="ai ${x.kind==='folder'?'fl':''}">${x.kind==='case'?`<img src="${LG[x.id]}" alt="">`:x.items.slice(0,4).map(it=>`<img src="${U(it.img)}" alt="">`).join('')}</span><span>${esc(x[L].lb[0])}</span></button>`).join('')+['pdf','cvd'].map(k=>{const D=DOCS[k];return `<button class="app" data-open="${k}" data-k="${k}" aria-label="${esc(t(D.aria))}"><span class="ai tr pd"><img src="${D.ico}" alt=""></span><span>${esc(t(D.tip))}</span></button>`}).join('')+`<button class="app" data-open="trash" data-k="trash"><span class="ai tr"><img src="${ICO.trash}" alt=""></span><span>${t('trash')}</span></button>`}
 function markRun(){$$('.dk[data-k]').forEach(d=>d.classList.toggle('run',!!W[d.dataset.k]))}
 
@@ -759,27 +778,36 @@ const media=(m,alt,cls='')=>m.post?tgPost(m.post):m.tg?tgPost('haval'):m.url&&m.
 /* Telegram posts, rebuilt: swipeable halves, GIFs, emoji buttons, tappable reactions, a working comment */
 const ECL='<i class="ecl" aria-label="эклер"></i>',ECL2='<i class="ecl v" aria-hidden="true"></i>';
 const CARSVG='<svg class="mqcar" viewBox="0 0 120 44" aria-hidden="true"><path d="M8 30c0-4 3-6 8-7l18-3 14-10c3-2 7-3 11-3h20c5 0 9 2 12 5l8 8c7 1 13 3 13 9v6H8z" fill="currentColor"/><circle cx="32" cy="36" r="8" fill="#14171b" stroke="currentColor" stroke-width="3"/><circle cx="92" cy="36" r="8" fill="#14171b" stroke="currentColor" stroke-width="3"/><path d="M52 14h16v9H44zM72 14h12l8 9H72z" fill="#14171b" opacity=".55"/></svg>';
-const DRV=[['🕐','Выезжаю заранее, чтобы потом спокойно постоять в пробке.'],['🎵','Выбираю песню дольше, чем еду.'],['🎉','Могу забыть день рождения друга, но помню каждую яму на дороге.'],
- ['➡️','Включаю поворотники, даже когда выхожу из комнаты.'],['📱','У меня в телефоне больше фотографий машины, чем селфи.'],['🗣️','Могу час рассказывать про свою машину человеку, который просто спросил, как дела.'],
- ['🅿️','Выбираю парковочное место так, будто покупаю квартиру.'],['🚶','Даже когда иду пешком, мысленно оцениваю дорожную ситуацию.'],['🚙','Если я еду без музыки, значит уже наехал на кочку.'],
- ['😄','Моя машина видела больше моих эмоций, чем семейный чат.'],['📦','В моем багажнике вещей больше, чем в квартире.'],['🔕','Мне не нужен психолог, мне нужен полный бак и час тишины.']];
+const DRV=[['🕐','Выезжаю заранее, чтобы потом спокойно постоять в пробке.','I leave early so I can calmly sit in traffic later.'],
+ ['🎵','Выбираю песню дольше, чем еду.','I spend longer choosing a song than driving.'],
+ ['🎉','Могу забыть день рождения друга, но помню каждую яму на дороге.','I might forget a friend’s birthday, but I remember every pothole on the road.'],
+ ['➡️','Включаю поворотники, даже когда выхожу из комнаты.','I use my turn signal even when I leave a room.'],
+ ['📱','У меня в телефоне больше фотографий машины, чем селфи.','I have more photos of my car than selfies.'],
+ ['🗣️','Могу час рассказывать про свою машину человеку, который просто спросил, как дела.','I can talk about my car for an hour to someone who just asked how I’m doing.'],
+ ['🅿️','Выбираю парковочное место так, будто покупаю квартиру.','I pick a parking spot like I’m buying an apartment.'],
+ ['🚶','Даже когда иду пешком, мысленно оцениваю дорожную ситуацию.','Even on foot, I’m mentally assessing the traffic.'],
+ ['🚙','Если я еду без музыки, значит уже наехал на кочку.','If I’m driving without music, I’ve just hit a bump.'],
+ ['😄','Моя машина видела больше моих эмоций, чем семейный чат.','My car has seen more of my emotions than the family group chat.'],
+ ['📦','В моем багажнике вещей больше, чем в квартире.','There’s more stuff in my trunk than in my apartment.'],
+ ['🔕','Мне не нужен психолог, мне нужен полный бак и час тишины.','I don’t need a therapist, I need a full tank and an hour of silence.']];
 const POSTS={
-haval:{ch:'GWM | HAVAL Россия',parts:[['car',['hv-top1','hv-top2'],'top'],['car',['hv-b1','hv-b2','hv-b3','hv-b4','hv-b5'],'bot'],
-  ['text','Сложный участок — не повод менять маршрут, <b>HAVAL DARGO</b> готов двигаться дальше.<br><br>Грунтовка, колея и затяжной подъём больше не причины для смены маршрута. Возможности полноприводного кроссовера помогают уверенно двигаться дальше, даже когда заканчивается асфальт.<br><br>И налегке, и с грузом — уверенно по любым дорогам 😎']],
+haval:{ch:{ru:'GWM | HAVAL Россия',en:'GWM | HAVAL Russia'},parts:[['car',['hv-top1','hv-top2'],'top'],['car',['hv-b1','hv-b2','hv-b3','hv-b4','hv-b5'],'bot'],
+  ['text',{ru:'Сложный участок — не повод менять маршрут, <b>HAVAL DARGO</b> готов двигаться дальше.<br><br>Грунтовка, колея и затяжной подъём больше не причины для смены маршрута. Возможности полноприводного кроссовера помогают уверенно двигаться дальше, даже когда заканчивается асфальт.<br><br>И налегке, и с грузом — уверенно по любым дорогам 😎',en:'A tough stretch is no reason to change your route: <b>HAVAL DARGO</b> is ready to keep going.<br><br>Dirt tracks, ruts and long climbs are no longer a reason to turn back. The all-wheel-drive crossover keeps you moving with confidence, even where the asphalt ends.<br><br>Travelling light or fully loaded, confident on any road 😎'}]],
   re:[['🔥',53],['👍',20],['😍',12],['❤️',11],['😁',4],['👏',3],['❤️‍🔥',3],['😎',3],['🥰',2],['🤩',1]],views:'14.8K',time:'21:01',cm:{n:16,url:'https://t.me/HavalRussiaOfficial/1990'}},
-eclair:{ch:'Азбука вкуса Карьера',parts:[['gif','ecl-1'],['cap',ECL+' Сегодня отмечаем День эклера '+ECL2],['gif','ecl-2'],
-  ['text','Невесомое заварное тесто и нежный крем — всё это результат кропотливого труда наших кондитеров. Давайте поздравим их и скажем спасибо за идеальный баланс вкуса и эстетику в каждой детали 🤎<br><br>Специально к празднику мы <b>добавили реакцию эклера. Она официально заряжена на отличный день: нажмите на '+ECL+', и шансы</b> полакомиться любимым десертом вырастут в разы ✨']],
-  re:[[ECL,38],['🥰',10],['👏',8],['❤️',1]],views:'1073',time:'15:01',cm:{label:'Прокомментировать',url:'https://t.me/careerav/2775'}},
-volga:{dark:1,parts:[['album',['vg-1','vg-2','vg-3','vg-4','vg-5','vg-6']],
-  ['text','Орел или решка?<br><br>Наша жизнь — череда выборов. Одни простые, а другие гораздо сложнее.<br><br>Поспать подольше и поехать на такси или встать вовремя и добираться на метро? Приготовить ужин или заказать доставку? А вот Джоан (Элизабет Олсен) из <u class="tgu">«Вечности»</u> предстоит решить, с кем разделить бесконечную жизнь в ином мире.<br><br>Давайте поиграем! Правила просты: сохраняйте постер фильма и присылайте свои варианты в комментарии.<br><br>Выбирайте: сделать мем и собрать кучу реакций или пройти мимо👍<br><br><i><u class="tgu">Вольга про кино</u></i>']],
-  re:[['❤️',29],['<img class="remo" src="m/emo-volga.png" alt="Вольга">',14],['🔥',12]],views:'2K',time:'12:05',cm:{n:55}},
-rostics:{ch:'ROSTIC’S',chc:'#c8682c',parts:[['voice'],['quote','*неразборчиво<br>Блин, вам точно надо это попробовать…<br>*звук жевания<br>Это просто какой-то отвал…<br>*звук жевания<br>Нежнейший<br>чизкейк…<br>А карамель…<br>Солёная, прикиньте!<br>*шуршание салфетки<br>Я сейчас даже нормально объяснить не могу, насколько это вкусно…<br>*долгая пауза<br>Короче, бегите попробовать<br><br><i>*Идёт расшифровка сообщения…</i>'],
-  ['text','Тут нам прислали часовое голосовое, так что проще посмотреть расшифровку.<br><br>Чизкейк с солёной карамелью — тот самый случай, когда сначала хотел сказать пару слов, а в итоге просто молча доедаешь до последней крошки'],
-  ['quote','<img class="qlogo" src="m/lg-rostics.png" alt=""><b>Мы в других соцсетях:</b><br><span class="tgl">VK</span> / <span class="tgl">TIK TOK</span> / <span class="tgl">MAX</span>','fit']],
+eclair:{ch:{ru:'Азбука вкуса Карьера',en:'Azbuka Vkusa Careers'},parts:[['gif','ecl-1'],['cap',{ru:ECL+' Сегодня отмечаем День эклера '+ECL2,en:ECL+' Today we celebrate Éclair Day '+ECL2}],['gif','ecl-2'],
+  ['text',{ru:'Невесомое заварное тесто и нежный крем — всё это результат кропотливого труда наших кондитеров. Давайте поздравим их и скажем спасибо за идеальный баланс вкуса и эстетику в каждой детали 🤎<br><br>Специально к празднику мы <b>добавили реакцию эклера. Она официально заряжена на отличный день: нажмите на '+ECL+', и шансы</b> полакомиться любимым десертом вырастут в разы ✨',en:'Airy choux pastry and delicate cream are the result of our pastry chefs’ painstaking work. Let’s congratulate them and thank them for the perfect balance of taste and beauty in every detail 🤎<br><br>Especially for the occasion we’ve <b>added an éclair reaction. It’s officially charged for a great day: tap the '+ECL+', and your chances</b> of treating yourself to your favourite dessert will go way up ✨'}]],
+  re:[[ECL,38],['🥰',10],['👏',8],['❤️',1]],views:'1073',time:'15:01',cm:{label:{ru:'Прокомментировать',en:'Leave a comment'},url:'https://t.me/careerav/2775'}},
+volga:{dark:1,parts:[['album',['vg-1','vg-2','vg-3','vg-4','vg-5','vg-6'],'en'],
+  ['text',{ru:'Орел или решка?<br><br>Наша жизнь — череда выборов. Одни простые, а другие гораздо сложнее.<br><br>Поспать подольше и поехать на такси или встать вовремя и добираться на метро? Приготовить ужин или заказать доставку? А вот Джоан (Элизабет Олсен) из <u class="tgu">«Вечности»</u> предстоит решить, с кем разделить бесконечную жизнь в ином мире.<br><br>Давайте поиграем! Правила просты: сохраняйте постер фильма и присылайте свои варианты в комментарии.<br><br>Выбирайте: сделать мем и собрать кучу реакций или пройти мимо👍<br><br><i><u class="tgu">Вольга про кино</u></i>',en:'Heads or tails?<br><br>Life is a series of choices. Some are easy, others much harder.<br><br>Sleep in and take a taxi, or get up on time and take the metro? Cook dinner or order delivery? Meanwhile, Joan (Elizabeth Olsen) in <u class="tgu">“Eternity”</u> has to decide who to spend forever with in the afterlife.<br><br>Let’s play! The rules are simple: save the film’s poster and post your own versions in the comments.<br><br>Your call: make a meme and rack up the reactions, or scroll past 👍<br><br><i><u class="tgu">VOLGA on film</u></i>'}]],
+  re:[['❤️',29],['<img class="remo" src="m/emo-volga.png" alt="VOLGA">',14],['🔥',12]],views:'2K',time:'12:05',cm:{n:55}},
+rostics:{ch:'ROSTIC’S',chc:'#c8682c',parts:[['voice'],['quote',{ru:'*неразборчиво<br>Блин, вам точно надо это попробовать…<br>*звук жевания<br>Это просто какой-то отвал…<br>*звук жевания<br>Нежнейший<br>чизкейк…<br>А карамель…<br>Солёная, прикиньте!<br>*шуршание салфетки<br>Я сейчас даже нормально объяснить не могу, насколько это вкусно…<br>*долгая пауза<br>Короче, бегите попробовать<br><br><i>*Идёт расшифровка сообщения…</i>',en:'*inaudible<br>Ugh, you seriously have to try this…<br>*chewing sounds<br>This is just insane…<br>*chewing sounds<br>The softest<br>cheesecake…<br>And the caramel…<br>Salted, can you believe it!<br>*napkin rustling<br>I can’t even explain right now how good this is…<br>*long pause<br>Anyway, run and try it<br><br><i>*Transcribing message…</i>'}],
+  ['text',{ru:'Тут нам прислали часовое голосовое, так что проще посмотреть расшифровку.<br><br>Чизкейк с солёной карамелью — тот самый случай, когда сначала хотел сказать пару слов, а в итоге просто молча доедаешь до последней крошки',en:'Someone sent us an hour-long voice message, so it’s easier to just read the transcript.<br><br>Salted caramel cheesecake: one of those times you meant to say a couple of words and ended up silently eating every last crumb'}],
+  ['quote',{ru:'<img class="qlogo" src="m/lg-rostics.png" alt=""><b>Мы в других соцсетях:</b><br><span class="tgl">VK</span> / <span class="tgl">TIK TOK</span> / <span class="tgl">MAX</span>',en:'<img class="qlogo" src="m/lg-rostics.png" alt=""><b>Find us on other socials:</b><br><span class="tgl">VK</span> / <span class="tgl">TIK TOK</span> / <span class="tgl">MAX</span>'},'fit']],
   re:[['🔥',79],['❤️',56],['😁',25],['🍗',21],['🤪',6],['❤️‍🔥',3]],views:'29.2K',time:'16:05'},
-drivers:{ch:'GWM | HAVAL Россия',parts:[['mq'],['text','Сегодня предлагаем сыграть в игру «Какой я водитель?» 🛞<br><br>Выбирайте эмодзи, который нравится больше всего, нажимайте на него и вставляйте скопированную фразу в комментарии. Посмотрим, какие водители собрались в нашем канале!'],['btns'],
-  ['text','И без подарков не оставим! В честь праздника подготовили <span class="tgl">11 стикеров с HAVAL</span> на все случаи жизни. Добавляйте стикерпак и делитесь с друзьями.<br><br>Желаем зелёных светофоров, свободных парковок и чтобы навигатор никогда не говорил «Маршрут перестроен» 🩵']],
+drivers:{ch:{ru:'GWM | HAVAL Россия',en:'GWM | HAVAL Russia'},parts:[['mq'],['text',{ru:'Сегодня предлагаем сыграть в игру «Какой я водитель?» 🛞<br><br>Выбирайте эмодзи, который нравится больше всего, нажимайте на него и вставляйте скопированную фразу в комментарии. Посмотрим, какие водители собрались в нашем канале!',en:'Today let’s play “What kind of driver am I?” 🛞<br><br>Pick the emoji you like best, tap it and paste the copied phrase into the comments. Let’s see what kind of drivers we’ve got in this channel!'}],['btns'],
+  ['text',{ru:'И без подарков не оставим! В честь праздника подготовили <span class="tgl">11 стикеров с HAVAL</span> на все случаи жизни. Добавляйте стикерпак и делитесь с друзьями.<br><br>Желаем зелёных светофоров, свободных парковок и чтобы навигатор никогда не говорил «Маршрут перестроен» 🩵',en:'And of course there are gifts! For the holiday we’ve made <span class="tgl">11 HAVAL stickers</span> for every occasion. Add the sticker pack and share it with friends.<br><br>Wishing you green lights, free parking spots and a navigator that never says “Rerouting” 🩵'}]],
   re:[['❤️',27],['❤️‍🔥',13],['🩵',11],['👍',6],['🎁',4],['🤩',2],['😎',2],['🛞',2],['🔥',1],['👏',1]],views:'12.9K',time:'14:01',cm:{n:146},comment:true}};
+const TX=v=>v&&typeof v==='object'&&!Array.isArray(v)&&('ru' in v)?v[L]:v,DRVT=i=>DRV[i][L==='en'?2:1];
 const RS={};let MYC=null;try{MYC=JSON.parse(localStorage.getItem('2s-cmt')||'null')}catch(e){}
 const ruPl=(n,f)=>f[n%10===1&&n%100!==11?0:[2,3,4].includes(n%10)&&![12,13,14].includes(n%100)?1:2];
 const WAVE=[2,2,3,2,4,3,9,4,12,6,13,3,11,13,12,5,13,10,4,3,12,6,4,9,13,12,13,11,13,12,13,6,4,3,2,3,4,2];
@@ -796,19 +824,19 @@ const tgArrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5.5M1
 const COPY='<svg class="cp" viewBox="0 0 16 16" aria-hidden="true"><rect x="5" y="1.5" width="9" height="10" rx="2.2" fill="currentColor"/><rect x="2" y="4.5" width="9" height="10" rx="2.2" fill="currentColor" stroke="#f1f1f4" stroke-width="1.4"/></svg>';
 function tgCar(list,lab){return `<div class="tgc"><div class="tgtrack" tabindex="0" aria-label="${lab}">${list.map(f=>`<img src="m/${f}.jpg" alt="" draggable="false">`).join('')}</div><button class="tga l" data-tga="-1" aria-label="Previous">${tgArrow}</button><button class="tga r" data-tga="1" aria-label="Next">${tgArrow}</button><div class="tgd" aria-hidden="true">${list.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div></div>`}
 function tgRe(pid,i){const [e,n]=POSTS[pid].re[i],on=!!(RS[pid]&&RS[pid][i]);return `<button class="tgre${on?' on':''}" data-re="${pid}:${i}" aria-pressed="${on}"><span>${e}</span><b>${n+(on?1:0)}</b></button>`}
-function tgCmN(pid){const c=POSTS[pid].cm;if(!c)return '';if(!c.n)return c.label;const n=c.n+(POSTS[pid].comment&&MYC?1:0);return `${n} ${ruPl(n,['комментарий','комментария','комментариев'])}`}
-function tgPart(pt){const [k,v,x]=pt;
+function tgCmN(pid){const c=POSTS[pid].cm;if(!c)return '';if(!c.n)return TX(c.label);const n=c.n+(POSTS[pid].comment&&MYC?1:0);return L==='en'?`${n} comment${n===1?'':'s'}`:`${n} ${ruPl(n,['комментарий','комментария','комментариев'])}`}
+function tgPart(pt){const [k,v0,x]=pt,v=TX(v0);
  if(k==='car')return tgCar(v,x==='top'?(L==='en'?'Top half: the car':'Верх: машина'):(L==='en'?'Bottom half: the road':'Низ: дорога'));
  if(k==='gif')return `<div class="tgg"><video src="m/${v}.mp4" poster="m/${v}.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><span class="gifb">GIF</span></div>`;
- if(k==='mq'){const it=`<span>${CARSVG}С ДНЁМ АВТОМОБИЛИСТА!</span>`;return `<div class="tgg mq" aria-label="С Днём автомобилиста!"><div class="mqt" aria-hidden="true">${it+it+it+it}</div><span class="gifb">GIF</span></div>`}
+ if(k==='mq'){const mt=L==='en'?'HAPPY MOTORIST’S DAY!':'С ДНЁМ АВТОМОБИЛИСТА!';const it=`<span>${CARSVG}${mt}</span>`;return `<div class="tgg mq" aria-label="${L==='en'?'Happy Motorist’s Day!':'С Днём автомобилиста!'}"><div class="mqt" aria-hidden="true">${it+it+it+it}</div><span class="gifb">GIF</span></div>`}
  if(k==='cap')return `<div class="tgcap">${v}</div>`;
- if(k==='album')return `<div class="tgal">${v.map((f,i)=>i<v.length-1?`<img src="m/${f}.jpg" alt="" loading="lazy" draggable="false">`:`<div class="tgbl"><img src="m/${f}.jpg" alt="" loading="lazy" draggable="false"><textarea class="mbx l" maxlength="40" rows="2" placeholder="${L==='en'?'Your pick':'Ваш вариант'}" aria-label="${L==='en'?'Left option':'Левый вариант'}"></textarea><textarea class="mbx r" maxlength="40" rows="2" placeholder="${L==='en'?'Your pick':'Ваш вариант'}" aria-label="${L==='en'?'Right option':'Правый вариант'}"></textarea></div>`).join('')}</div>`;
+ if(k==='album'){const fn=f=>L==='en'&&x==='en'?f+'-en':f;return `<div class="tgal">${v.map(f=>fn(f)).map((f,i)=>i<v.length-1?`<img src="m/${f}.jpg" alt="" loading="lazy" draggable="false">`:`<div class="tgbl"><img src="m/${f}.jpg" alt="" loading="lazy" draggable="false"><textarea class="mbx l" maxlength="40" rows="2" placeholder="${L==='en'?'Your pick':'Ваш вариант'}" aria-label="${L==='en'?'Left option':'Левый вариант'}"></textarea><textarea class="mbx r" maxlength="40" rows="2" placeholder="${L==='en'?'Your pick':'Ваш вариант'}" aria-label="${L==='en'?'Right option':'Правый вариант'}"></textarea></div>`).join('')}</div>`}
  if(k==='quote')return `<blockquote class="tgq${x?' fit':''}">${v}${QUO}</blockquote>`;
  if(k==='voice')return `<div class="tgv"><div class="vb"><button class="vplay" data-voice aria-label="${L==='en'?'Play the voice message':'Слушать голосовое'}">${PLAY}</button><div class="vmid"><div class="vwave" aria-hidden="true">${WAVE.map(h=>`<i style="height:${h}px"></i>`).join('')}</div><div class="vinfo"><span class="vt">1:18:24</span><i class="vdot"></i></div></div><span class="vtr" aria-hidden="true">→A</span><span class="vtm">14:22<svg viewBox="0 0 18 12" aria-hidden="true"><path d="M1 6.5 4 9.5 10 2.5M7.5 9.5 8.5 10.5 15 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>`;
- if(k==='btns')return `<div class="tgbt">${DRV.map(([e],i)=>`<button class="tgk" data-ph="${i}" aria-label="${esc(DRV[i][1])}"><span>${e}</span>${COPY}</button>`).join('')}</div>`;
+ if(k==='btns')return `<div class="tgbt">${DRV.map(([e],i)=>`<button class="tgk" data-ph="${i}" aria-label="${esc(DRVT(i))}"><span>${e}</span>${COPY}</button>`).join('')}</div>`;
  return `<p class="tgt">${v}</p>`}
 function tgMine(){if(!MYC)return '';const me=L==='en'?'You':'Вы';return `<div class="tgcmt"><span class="ava" aria-hidden="true">${me[0]}</span><div class="bub"><b>${me}</b><p>${esc(MYC.text)}</p><time>${esc(MYC.time)}</time></div></div>`}
-function tgPost(pid){const P=POSTS[pid],c=P.cm||{},head=P.ch?`<div class="tgn"${P.chc?` style="color:${P.chc}"`:''}>${P.ch}</div>`:'',cmIn=c.n?`<span class="av"><i></i><i></i><i></i></span><span data-cmn="${pid}">${tgCmN(pid)}</span>`:`<svg class="bubi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.4-9 7.8 0 2.4 1.2 4.5 3.2 6L5.5 21l4.2-2.2c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.8s-4-7.8-9-7.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${c.label}`;
+function tgPost(pid){const P=POSTS[pid],c=P.cm||{},head=P.ch?`<div class="tgn"${P.chc?` style="color:${P.chc}"`:''}>${TX(P.ch)}</div>`:'',cmIn=c.n?`<span class="av"><i></i><i></i><i></i></span><span data-cmn="${pid}">${tgCmN(pid)}</span>`:`<svg class="bubi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5c-5 0-9 3.4-9 7.8 0 2.4 1.2 4.5 3.2 6L5.5 21l4.2-2.2c.7.2 1.5.3 2.3.3 5 0 9-3.4 9-7.8s-4-7.8-9-7.8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>${TX(c.label)}`;
  const chev='<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
  const thread=P.comment?`<div class="tgth"><div class="tgmine" data-mine="${pid}">${tgMine()}</div><form class="tgf"><input class="tgi" maxlength="280" autocomplete="off" placeholder="${L==='en'?'Write a comment…':'Комментарий…'}" aria-label="${L==='en'?'Comment':'Комментарий'}"><button type="submit" aria-label="${L==='en'?'Send':'Отправить'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-4 16-4.5-6.2z" fill="currentColor"/></svg></button></form><p class="tgnote">${L==='en'?'Your comment stays in your browser only; a new one replaces the old.':'Комментарий виден только в вашем браузере; новый заменяет старый.'}</p></div>`:'';
  return `<div class="tgw${P.dark?' dark':''}"><div class="tgb">${head}${P.parts.map(tgPart).join('')}
@@ -822,9 +850,10 @@ document.addEventListener('submit',e=>{const f=e.target.closest('.tgf');if(!f)re
  const d=new Date(Date.now()+5*3600e3);MYC={text:v.slice(0,280),time:String(d.getUTCHours()).padStart(2,'0')+':'+String(d.getUTCMinutes()).padStart(2,'0')};
  try{localStorage.setItem('2s-cmt',JSON.stringify(MYC))}catch(err){}inp.value='';
  $$('[data-mine="drivers"]').forEach(m=>m.innerHTML=tgMine());$$('[data-cmn="drivers"]').forEach(x=>x.textContent=tgCmN('drivers'))});
-function tgPhrase(i,btn){const ph=DRV[i][1];try{navigator.clipboard&&navigator.clipboard.writeText(ph).catch(()=>{})}catch(err){}
+function tgPhrase(i,btn){const ph=DRVT(i);try{navigator.clipboard&&navigator.clipboard.writeText(ph).catch(()=>{})}catch(err){}
  const th=btn.closest('.tgw')&&$('.tgi',btn.closest('.tgw'));if(th){th.value=ph;if(!mobile)th.focus({preventScroll:true})}
  btn.classList.remove('hit');void btn.offsetWidth;btn.classList.add('hit');toast(L==='en'?'Phrase copied — send it as a comment below':'Фраза скопирована — отправьте её в комментарий ниже')}
+const TRN=h=>L==='en'&&/-en\.(jpg|mp4)|class="tgw/.test(h)?h.replace(/<\/div>$/,'<p class="trn">Visuals translated from Russian for this portfolio</p></div>'):h;
 function caseHTML(c){const d=c[L],e=c.en;
  const res=d.res.map(([n,s],i)=>{const w=/[A-Za-zА-Яа-я]{3}/.test(n);return `<div><b class="${w?'w':''} ${i===0?'ov':''}">${esc(n)}</b><span>${esc(s)}</span></div>`}).join('');
  const links=(c.links?c.links[L]:[]).map(([a,h])=>`<a class="lnk" href="${h}" target="_blank" rel="noopener">${esc(a)}</a>`).join('');
@@ -851,6 +880,12 @@ function logosHTML(){return LOGOS.filter(l=>!(L==='en'&&l[2]==='ru')).map(([id,n
 function notesHTML(tab){const tabs=[['about',t('aboutme'),L==='en'?'Who, where, what':'Кто, где, о чём'],['cv',t('cv'),L==='en'?'Experience and tools':'Опыт и инструменты'],['team',t('lead'),L==='en'?'Briefs, people, growth':'ТЗ, люди, рост']];
  const key=tab==='team'?'lead':tab;
  return `<div class="nt"><nav role="tablist">${tabs.map(([k,a,b])=>`<button role="tab" data-tab="${k}" aria-selected="${k===tab}">${esc(a)}<small>${esc(b)}</small></button>`).join('')}</nav><article>${NOTES[L][key].replace('@LOGOS@',logosHTML())}</article></div>`}
+function tgHTML(){const d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+ return `<div class="tgx"><div class="tgx-hd"><img class="tgx-av" src="m/ava-sasha.jpg" alt="" draggable="false"><b>${t('name')}</b><span>${t('tgseen')}</span></div>
+ <div class="tgx-chat"><div class="tgx-b"><p>${esc(t('tgmsg'))}</p><time>${hm}</time></div></div>
+ <div class="tgx-inf"><div class="tgx-row"><div><b>@sashax2</b><small>${t('tgun')}</small></div><button class="mini" data-act="copytg">${t('copy')}</button></div>
+ <div class="tgx-row"><div><b>Senior Creative · ${esc(t('tag'))}</b><small>${t('tgbio')}</small></div></div></div>
+ <a class="tgx-go" href="${TGURL}" target="_blank" rel="noopener">${t('tgwrite')}<span aria-hidden="true">↗</span></a></div>`}
 function mailHTML(){return `<div class="ml"><div class="f"><span>${t('to')}</span><b>${EMAIL}</b><button class="mini" data-act="copy">${t('copy')}</button></div><div class="f"><span>${t('subj')}</span><span>${esc(t('subjText'))}</span></div><textarea id="mbody" aria-label="Message" placeholder="${esc(t('ph'))}"></textarea><div class="act"><a class="btn" id="msend" href="#">${t('mailapp')}</a><a class="btn g" href="${TGURL}" target="_blank" rel="noopener">Telegram @sashax2</a></div></div>`}
 let fbN=0;
 function fbHTML(){const q=fbN>=5?t('fbq3'):fbN>=3?t('fbq2'):t('fbq');return `<div class="al">${SVG.fb.replace('<svg','<svg class="warn"')}<p id="fbq">${esc(q)}</p><div class="stage"><span class="logo" id="fblogo" style="transform:scale(${Math.pow(1.45,fbN>=5?0:fbN)})">LOGO</span></div><div class="bt"><button data-act="bigger">${fbN>=3&&fbN<5?t('pop'):t('bigger')}</button><button class="pri" data-act="defend">${t('defend')}</button></div></div>`}
@@ -860,10 +895,11 @@ function workHTML(){return `<div class="fg">${ALL.map(x=>iconHTML(x,true)).join(
 /* ---------- windows ---------- */
 const W={};let Z=20,cascade=0;const TABS=['about','cv','team'];
 function spec(k){const c=BY[k];
- if(c&&c.kind==='case')return {title:`${c[L].brand} — ${c[L].name}`,w:960,h:720,html:caseHTML(c)};
- if(c)return {title:c[L].t,w:980,h:720,html:folderHTML(c)};
+ if(c&&c.kind==='case')return {title:`${c[L].brand} — ${c[L].name}`,w:960,h:720,html:TRN(caseHTML(c))};
+ if(c)return {title:c[L].t,w:980,h:720,html:TRN(folderHTML(c))};
  if(k==='notes')return {title:t('notes'),w:900,h:640};
  if(k==='mail')return {title:t('newmsg'),w:580,h:440,html:mailHTML()};
+ if(k==='tg')return {title:'Telegram',w:380,h:560,html:tgHTML()};
  if(k==='error')return {title:t('fb'),w:400,h:420,html:fbHTML()};
  if(k==='trash')return {title:t('trash'),w:500,h:292,html:trashHTML()};
  if(DOCS[k])return {title:t(DOCS[k].title),w:DOCS[k].w,h:DOCS[k].h,html:docHTML(k)};
@@ -948,6 +984,7 @@ document.addEventListener('click',e=>{
  const ac=e.target.closest('[data-act]');if(ac){const a=ac.dataset.act;showMenu(null);
   if(a==='lamp')setLit(!lit);
   else if(a==='copy')copyMail();
+  else if(a==='copytg'){(async()=>{try{await navigator.clipboard.writeText('@sashax2');toast(t('tgcopied'))}catch(e){toast('@sashax2')}})()}
   else if(a==='bigger'){fbN++;const w=W.error;if(fbN>=6)fbN=0;fill(w,'error')}
   else if(a==='defend'){toast(t('defended'));fbN=0;W.error&&closeWin(W.error)}
   else if(a==='empty')toast(t('emptied'));
@@ -973,7 +1010,7 @@ wallRes();placeLamp();setLang(L);root.style.setProperty('--oval',`url(${U(OVAL)}
 addEventListener('resize',()=>{clearTimeout(window.__r);window.__r=setTimeout(onResize,120)});
 setInterval(clock,15000);
 setTimeout(()=>{if(!lit)flash(2)},600);
-function route(){const h=location.hash.slice(1);if(h==='work')openLP();else if(h&&(BY[h]||TABS.includes(h)||['mail','trash','pdf','cvd'].includes(h)))openWin(h)}
+function route(){const h=location.hash.slice(1);if(h==='work')openLP();else if(h&&(BY[h]||TABS.includes(h)||['mail','tg','trash','pdf','cvd'].includes(h)))openWin(h)}
 route();addEventListener('hashchange',route);
 }
 </script>
